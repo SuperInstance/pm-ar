@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM-AR on Neon Brass — adaptation panel</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --text:#e6edf3; --muted:#9da7b3; --accent:#d4a24e; --good:#3fb950; --bad:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 17px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 16px 8px; max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h1 .brass { color: var(--accent); }
+  .sub { color: var(--muted); font-size: 15px; }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 16px 40px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  h3 { font-size: 16px; margin: 18px 0 8px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  a { color: var(--accent); }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; gap: 10px; align-items: center; margin: 6px 0; font-size: 15px; }
+  .bar-track { background: #0d1117; border: 1px solid var(--line); border-radius: 6px; height: 18px; position: relative; overflow: hidden; }
+  .bar-fill { background: var(--accent); height: 100%; }
+  .bar-base { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); opacity: .8; }
+  .banner { border: 1px solid var(--bad); color: var(--bad); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .ok-banner { border: 1px solid var(--good); color: var(--good); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .pill { display:inline-block; padding: 2px 10px; border:1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--muted); margin-left: 8px; }
+  .prompt { background:#0d1117; border:1px solid var(--line); border-radius:8px; padding:12px; font-size:14px; white-space:pre-wrap; }
+  .empty { color: var(--muted); }
+  footer { color: var(--muted); font-size: 14px; padding: 0 16px 32px; max-width: 980px; margin: 0 auto; }
+  @media (max-width: 640px) { .bar-row { grid-template-columns: 86px 1fr 54px; } table { font-size: 13.5px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>PM-AR on Neon <span class="brass">Brass</span></h1>
+  <div class="sub">Precision-mapped adaptation: a bot that learns its opponent and its own weaknesses between matches, inside a divergence budget. <span id="generated"></span> · <a href="/">league dashboard</a></div>
+</header>
+<main id="main"><p class="empty">Loading adaptation state…</p></main>
+<footer>Every number on this page is rendered from <code>pmar.json</code>, generated from the series state files on disk. Degraded steps (dead backend, degenerate trace) mutate nothing and are shown, not hidden. Source: <a href="https://github.com/SuperInstance/pm-ar">SuperInstance/pm-ar</a>.</footer>
+<script>
+const fmt = (x, n=3) => (x === null || x === undefined) ? "—" : Number(x).toFixed(n);
+function bars(weights, base) {
+  return Object.keys(weights).map(k => {
+    const w = weights[k], b = base ? base[k] : 0;
+    return `<div class="bar-row"><span>${k}</span><div class="bar-track"><div class="bar-fill" style="width:${(w*100).toFixed(1)}%"></div><div class="bar-base" style="left:${(b*100).toFixed(1)}%"></div></div><span class="num">${fmt(w)}</span></div>`;
+  }).join("");
+}
+function seriesHtml(s) {
+  const st = s.state || {};
+  const b = st.budget || {};
+  let h = `<section><h2>${st.subject || s.batch_id} <span class="pill">${s.batch_id}</span><span class="pill">${st.model || ""}</span><span class="pill">step ${st.step ?? "—"}</span><span class="pill">ledger v${st.ledger_version ?? "—"}</span></h2>`;
+  if (st.degraded) h += `<div class="banner">DEGRADED: the last step failed (backend/trace failure). Adaptation state is unchanged; the bot is playing its previous prompt.</div>`;
+  else if (st.step) h += `<div class="ok-banner">Healthy: last step consolidated normally.</div>`;
+  if (st.weights) {
+    h += `<h3>Strategy mixture (bar = current, tick = base profile)</h3>${bars(st.weights, st.base_weights)}`;
+    h += `<h3>Divergence budget</h3><div class="scroll"><table><tr><th>Term</th><th class="num">Now</th><th class="num">Cap</th><th class="num">Headroom</th></tr>
+      <tr><td>KL from prior (nats)</td><td class="num">${fmt(st.kl_from_prior)}</td><td class="num">${fmt(b.max_kl_from_prior,2)}</td><td class="num">${fmt(b.kl_headroom)}</td></tr>
+      <tr><td>Weight L2 from prior</td><td class="num">${fmt(st.l2_from_prior)}</td><td class="num">${fmt(b.max_adapter_l2,2)}</td><td class="num">${fmt(b.l2_headroom)}</td></tr>
+      <tr><td>Prompt distance from base</td><td class="num">${fmt(st.prompt_distance_from_base)}</td><td class="num">—</td><td class="num">—</td></tr></table></div>`;
+  }
+  if (st.traits) {
+    h += `<h3>Self-weakness trait posteriors</h3>${bars(st.traits, null)}`;
+  }
+  if (st.opponent_posterior && Object.keys(st.opponent_posterior).length) {
+    h += `<h3>Opponent archetype posterior (last match)</h3>${bars(st.opponent_posterior, null)}`;
+  }
+  if (s.arms) {
+    const a = s.arms.adaptive, t = s.arms.static;
+    h += `<h3>A/B vs static twin (replay-verified matches only)</h3><div class="scroll"><table>
+      <tr><th>Arm</th><th class="num">Played</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">Mean margin</th><th class="num">Late margin</th><th class="num">Rejection rate</th><th class="num">Median decision</th></tr>
+      <tr><td>adaptive</td><td class="num">${a.played}</td><td class="num">${a.w}</td><td class="num">${a.d}</td><td class="num">${a.l}</td><td class="num">${fmt(a.mean_margin,2)}</td><td class="num">${fmt(a.late_mean_margin,2)}</td><td class="num">${fmt(a.mean_rejection_rate)}</td><td class="num">${a.median_latency_ms} ms</td></tr>
+      <tr><td>static</td><td class="num">${t.played}</td><td class="num">${t.w}</td><td class="num">${t.d}</td><td class="num">${t.l}</td><td class="num">${fmt(t.mean_margin,2)}</td><td class="num">${fmt(t.late_mean_margin,2)}</td><td class="num">${fmt(t.mean_rejection_rate)}</td><td class="num">${t.median_latency_ms} ms</td></tr></table></div>`;
+  }
+  if (st.steps && st.steps.length) {
+    h += `<h3>Adaptation steps</h3><div class="scroll"><table><tr><th class="num">Step</th><th>Match</th><th>Opponent</th><th>Outcome</th><th class="num">Margin</th><th class="num">α</th><th class="num">KL</th><th>Flags</th></tr>`;
+    for (const r of st.steps) {
+      const flags = [r.degraded ? "DEGRADED: " + r.failure_reason : "", r.gate_veto ? "gate veto" : "", ...(r.guard_violations || [])].filter(Boolean).join("; ");
+      h += `<tr><td class="num">${r.step}</td><td>${r.match_id}</td><td>${r.opponent}</td><td>${r.outcome}</td><td class="num">${fmt(r.margin,2)}</td><td class="num">${fmt(r.alpha,2)}</td><td class="num">${fmt(r.kl_from_prior)}</td><td>${flags}</td></tr>`;
+    }
+    h += `</table></div>`;
+  }
+  if (st.prompt) h += `<h3>Current strategy prompt</h3><div class="prompt">${st.prompt}</div>`;
+  h += `</section>`;
+  return h;
+}
+fetch("pmar.json").then(r => r.json()).then(data => {
+  document.getElementById("generated").textContent = "State generated " + data.generated_at + ".";
+  const main = document.getElementById("main");
+  if (!data.series.length) { main.innerHTML = '<p class="empty">No PM-AR series yet — the first A/B is queued behind the round-2 league.</p>'; return; }
+  main.innerHTML = data.series.map(seriesHtml).join("");
+}).catch(e => { document.getElementById("main").innerHTML = '<p class="empty">Could not load pmar.json: ' + e + '</p>'; });
+</script>
+</body>
+</html>

@@ -115,6 +115,24 @@ class MixtureHead:
     def episodes(self, user_id: str) -> int:
         return self._episodes.get(user_id, 0)
 
+    # -- snapshot / restore (rollback support) ---------------------------------
+
+    def snapshot_state(self, user_id: str) -> dict:
+        """Serialisable copy of the head's evidence state for one user."""
+        return {
+            "counts": [float(x) for x in
+                       self._counts.get(user_id, np.zeros(self.num_bases))],
+            "episodes": int(self._episodes.get(user_id, 0)),
+        }
+
+    def restore_state(self, user_id: str, state: dict) -> None:
+        """Restore evidence state exactly (ledger rollback path)."""
+        counts = np.asarray(state["counts"], dtype=float)
+        if len(counts) != self.num_bases:
+            raise ValueError("snapshot counts length != num_bases")
+        self._counts[user_id] = counts.copy()
+        self._episodes[user_id] = int(state["episodes"])
+
     # -- divergence helpers ------------------------------------------------------
 
     def kl_from_prior(self, mixture: AdapterMixture) -> float:

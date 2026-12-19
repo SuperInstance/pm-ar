@@ -152,8 +152,11 @@ def test_adaptive_bot_series_step():
                              opponent_label="scripted:hard", ts=2000.0)
     assert rec2.outcome == "loss"
     assert rec2.weights_after != rec.weights_after
-    # Ledger recorded both steps.
-    assert len(bot.ledger.history("pmar-qwen")) == 2
+    # Ledger recorded cold start + both steps (cold start is v1 so
+    # rollback can target the pristine prior).
+    hist = bot.ledger.history("pmar-qwen")
+    assert len(hist) == 3
+    assert hist[0].reason == "cold start"
 
 
 def test_signature_scores_bounds():

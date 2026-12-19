@@ -1,0 +1,63 @@
+{
+ "adapters": {
+  "v2g": "akshayrakheja/neon-brass-gemma4-e2b-sft-v2g-c610",
+  "v2f": "akshayrakheja/neon-brass-gemma4-e2b-sft-v2f-c360"
+ },
+ "config": {
+  "r": 32,
+  "lora_alpha": 64,
+  "targets": "q,k,v,o,gate,up,down (text tower only)",
+  "lineage": "sequential SFT rounds: v2g sits on v2f-merged, v2f on v2d-merged"
+ },
+ "v2g_stats": {
+  "modules": 205,
+  "basis_dim": 1835532288,
+  "delta_l2": 4.983965807926961,
+  "largest_module": "base_model.model.model.language_model.layers.26.mlp.gate_proj",
+  "largest_module_l2": 0.7539684176445007,
+  "largest_module_effective_rank": 8.168087005615234,
+  "l2_by_module_type": {
+   "down_proj": 1.1439464534695256,
+   "gate_proj": 3.2238250601741734,
+   "k_proj": 0.3635878553872989,
+   "o_proj": 1.09726382872746,
+   "q_proj": 1.615711661831984,
+   "up_proj": 3.0151301720147727,
+   "v_proj": 0.31707333659590975
+  },
+  "layer_third_l2": [
+   2.472435229489759,
+   3.3469864987599918,
+   2.7431114792660773
+  ]
+ },
+ "v2f_stats": {
+  "modules": 205,
+  "basis_dim": 1835532288,
+  "delta_l2": 5.105015445396605,
+  "largest_module": "base_model.model.model.language_model.layers.28.mlp.gate_proj",
+  "largest_module_l2": 0.7614697217941284,
+  "largest_module_effective_rank": 8.674657821655273,
+  "l2_by_module_type": {
+   "down_proj": 1.2173207788365437,
+   "gate_proj": 3.2871610597562393,
+   "k_proj": 0.3727235728430895,
+   "o_proj": 1.124940608811461,
+   "q_proj": 1.643210316487582,
+   "up_proj": 3.0929543862872344,
+   "v_proj": 0.3208796836857447
+  },
+  "layer_third_l2": [
+   2.5499041805942206,
+   3.444711407233034,
+   2.773650065960853
+  ]
+ },
+ "cosine_v2f_vs_v2g_delta": 0.07482274960020474,
+ "synthesis_ms_cpu_5_bases_streamed": 21696.685461000015,
+ "storage": {
+  "one_adapter_mb": 96.693736,
+  "bank_of_5_mb": 483.46868,
+  "merged_gguf_gb": 3.3
+ }
+}

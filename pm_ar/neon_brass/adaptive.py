@@ -176,6 +176,13 @@ class StepRecord:
     consolidated: bool = False
     opponent_posterior: dict[str, float] = field(default_factory=dict)
     traits: dict[str, float] = field(default_factory=dict)
+    # Failure honesty: a degraded step records a match that could not
+    # be played/observed (backend down, trace missing or degenerate).
+    # Degraded steps never mutate adaptation state; the bot keeps its
+    # previous prompt and the ledger records the failure explicitly.
+    degraded: bool = False
+    failure_reason: str = ""
+    ledger_version: int = 0
 
 
 class AdaptiveBot:
@@ -184,7 +191,10 @@ class AdaptiveBot:
     def __init__(self, user_id: str, base_weights: Sequence[float],
                  archetype_model: Optional[ArchetypeModel] = None,
                  budget: DivergenceBudget = GAME_BUDGET,
-                 prior_concentration: float = 8.0) -> None:
+                 prior_concentration: float = 8.0,
+                 consolidation_scale: float = 12.0,
+                 credit_scale: float = 2.0) -> None:
+        self.credit_scale = credit_scale
         self.user_id = user_id
         self.base_weights = np.asarray(base_weights, dtype=float)
         self.base_weights = self.base_weights / self.base_weights.sum()
@@ -194,7 +204,8 @@ class AdaptiveBot:
                                 prior_concentration=prior_concentration,
                                 budget=budget)
         self.mixture = self.head.cold_start(user_id)
-        self.tracer = HypothesisTracer(WEAKNESS_SPECS, consolidation_scale=12.0)
+        self.tracer = HypothesisTracer(WEAKNESS_SPECS,
+                                       consolidation_scale=consolidation_scale)
         self.store = HierarchicalStore(dim=len(WEAKNESS_SPECS))
         self.store.fit_cohorts([[1.0] + [0.0] * (len(WEAKNESS_SPECS) - 1),
                                 [0.0, 1.0] + [0.0] * (len(WEAKNESS_SPECS) - 2)], k=2)
@@ -212,6 +223,140 @@ class AdaptiveBot:
         self.history: list[StepRecord] = []
         self._parcel_loss: dict[str, float] = {p: 0.0 for p in PARCELS}
         self._parcel_seen: dict[str, int] = {p: 0 for p in PARCELS}
+        # Step-0 snapshot: cold start is a ledger version too, so a
+        # rollback can target any step including the pristine prior.
+        self.ledger.commit(self.store.profiles[user_id],
+                           reason="cold start", ts=0.0)
+        self._snapshots: list[dict] = [self._take_snapshot(step=0)]
+
+    # -- snapshots / rollback / dashboard state --------------------------------
+
+    def _take_snapshot(self, step: int) -> dict:
+        profile = self.store.profiles[self.user_id]
+        return {
+            "step": step,
+            "head_state": self.head.snapshot_state(self.user_id),
+            "mixture_version": self.mixture.version,
+            "profile_version": profile.version,
+            "opponent_posterior": dict(self.opponent_posterior),
+            "parcel_seen": dict(self._parcel_seen),
+            "parcel_loss": dict(self._parcel_loss),
+            "prompt": self.current_prompt,
+        }
+
+    def rollback_to_step(self, step: int, ts: float = 0.0) -> StepRecord:
+        """Restore adaptation state exactly as of ``step`` (0 = cold start).
+
+        Restores mixture evidence, trait profile (via the ledger),
+        opponent posterior and parcel statistics, then re-derives the
+        prompt deterministically. The rollback is itself committed to
+        the ledger and recorded as a history step, so behaviour and
+        ledger agree by construction.
+        """
+        if step < 0 or step >= len(self._snapshots):
+            raise ValueError(f"no snapshot at step {step}")
+        snap = self._snapshots[step]
+        weights_before = list(self.mixture.mixing_weights)
+        self.head.restore_state(self.user_id, snap["head_state"])
+        self.mixture = self.head.current(
+            self.user_id, version=snap["mixture_version"])
+        self.store.profiles[self.user_id] = self.ledger.rollback(
+            self.user_id, snap["profile_version"])
+        self.opponent_posterior = dict(snap["opponent_posterior"])
+        self._parcel_seen = dict(snap["parcel_seen"])
+        self._parcel_loss = dict(snap["parcel_loss"])
+        self.current_prompt = self.synthesise()
+        self.ledger.commit(self.store.profiles[self.user_id],
+                           reason=f"rollback to step {step}", ts=ts)
+        traits = {h: t.posterior_weight for h, t in
+                  self.store.profiles[self.user_id].hypotheses.items()}
+        record = StepRecord(
+            step=len(self.history) + 1, match_id=f"rollback-to-{step}",
+            opponent="-", outcome="rollback", margin=0.0,
+            weights_before=weights_before,
+            weights_after=list(self.mixture.mixing_weights),
+            kl_from_prior=kl_divergence(self.mixture.mixing_weights,
+                                        list(self.base_weights)),
+            prompt_distance_from_base=prompt_distance(self.current_prompt,
+                                                      self.base_prompt),
+            failure_reason=f"rollback to step {step}",
+            ledger_version=self.store.profiles[self.user_id].version,
+            opponent_posterior=dict(self.opponent_posterior),
+            traits=traits)
+        self.history.append(record)
+        self._snapshots.append(self._take_snapshot(step=record.step))
+        return record
+
+    def observe_failed(self, match_id: str, opponent_label: str,
+                       reason: str, ts: float = 0.0) -> StepRecord:
+        """Record a match that could not be played or observed.
+
+        Failure honesty contract: no trait, mixture or prompt mutation;
+        the bot degrades to its current (base-anchored) prompt and the
+        ledger carries the failure explicitly.
+        """
+        weights = list(self.mixture.mixing_weights)
+        self.ledger.commit(self.store.profiles[self.user_id],
+                           reason=f"failed match {match_id}: {reason}",
+                           ts=ts)
+        traits = {h: t.posterior_weight for h, t in
+                  self.store.profiles[self.user_id].hypotheses.items()}
+        record = StepRecord(
+            step=len(self.history) + 1, match_id=match_id,
+            opponent=opponent_label, outcome="failed", margin=0.0,
+            weights_before=weights, weights_after=list(weights),
+            kl_from_prior=kl_divergence(weights, list(self.base_weights)),
+            prompt_distance_from_base=prompt_distance(self.current_prompt,
+                                                      self.base_prompt),
+            degraded=True, failure_reason=reason,
+            ledger_version=self.store.profiles[self.user_id].version,
+            opponent_posterior=dict(self.opponent_posterior),
+            traits=traits)
+        self.history.append(record)
+        self._snapshots.append(self._take_snapshot(step=record.step))
+        return record
+
+    def state_dict(self) -> dict:
+        """Dashboard-facing snapshot: every number traces to live state."""
+        w = list(self.mixture.mixing_weights)
+        kl = kl_divergence(w, list(self.base_weights))
+        l2 = float(np.linalg.norm(np.asarray(w) - self.base_weights))
+        traits = {h: t.posterior_weight for h, t in
+                  self.store.profiles[self.user_id].hypotheses.items()}
+        return {
+            "user_id": self.user_id,
+            "step": len(self.history),
+            "ledger_version": self.store.profiles[self.user_id].version,
+            "weights": {b: float(x) for b, x in zip(BASE_NAMES, w)},
+            "base_weights": {b: float(x) for b, x in
+                             zip(BASE_NAMES, self.base_weights)},
+            "traits": traits,
+            "opponent_posterior": dict(self.opponent_posterior),
+            "kl_from_prior": kl,
+            "l2_from_prior": l2,
+            "budget": {
+                "max_kl_from_prior": self.budget.max_kl_from_prior,
+                "kl_headroom": self.budget.max_kl_from_prior - kl,
+                "max_adapter_l2": self.budget.max_adapter_l2,
+                "l2_headroom": self.budget.max_adapter_l2 - l2,
+            },
+            "prompt": self.current_prompt,
+            "prompt_distance_from_base": prompt_distance(self.current_prompt,
+                                                         self.base_prompt),
+            "degraded": bool(self.history and self.history[-1].degraded),
+            "steps": [
+                {"step": r.step, "match_id": r.match_id,
+                 "opponent": r.opponent, "outcome": r.outcome,
+                 "margin": r.margin, "alpha": r.alpha,
+                 "consolidated": r.consolidated,
+                 "kl_from_prior": r.kl_from_prior,
+                 "degraded": r.degraded,
+                 "failure_reason": r.failure_reason,
+                 "guard_violations": r.guard_violations,
+                 "gate_veto": r.gate_veto,
+                 "ledger_version": r.ledger_version}
+                for r in self.history],
+        }
 
     # -- prompt synthesis -----------------------------------------------------
 
@@ -242,7 +387,28 @@ class AdaptiveBot:
 
     def observe_match(self, match: MatchTrace, player: int,
                       opponent_label: str, ts: float = 0.0) -> StepRecord:
-        """Fold one finished match into the adaptation state."""
+        """Fold one finished match into the adaptation state.
+
+        Degenerate traces (missing match_end, too few own decisions,
+        or a timeout-dominated stream — the signature of a dead model
+        backend) are routed to :meth:`observe_failed`: they record a
+        degraded step and mutate nothing.
+        """
+        own = match.player_decisions(player)
+        timeout_frac = (sum(1 for d in own if d.timed_out) / len(own)
+                        if own else 1.0)
+        if not match.end:
+            return self.observe_failed(match.match_id, opponent_label,
+                                       "trace has no match_end", ts=ts)
+        if len(own) < 10:
+            return self.observe_failed(
+                match.match_id, opponent_label,
+                f"degenerate trace: {len(own)} own decisions", ts=ts)
+        if timeout_frac > 0.9:
+            return self.observe_failed(
+                match.match_id, opponent_label,
+                f"backend unresponsive: {timeout_frac:.0%} decisions "
+                "timed out", ts=ts)
         weights_before = list(self.mixture.mixing_weights)
         feats = [decision_features(d) for d in match.player_decisions(player)]
         # 1. Tracer session (self-weakness evidence).
@@ -293,7 +459,7 @@ class AdaptiveBot:
             if post.get("turtle", 0) > 0.5:
                 credits[BASE_NAMES.index("sieger")] += 0.5
             self.mixture = self.head.update(self.user_id, list(credits),
-                                            weight=2.0 * batch.alpha,
+                                            weight=self.credit_scale * batch.alpha,
                                             version=self.mixture.version + 1)
         # 5. Divergence guard (clamp + record).
         report = self.guard.check(self.mixture)
@@ -322,7 +488,9 @@ class AdaptiveBot:
                                                       self.base_prompt),
             guard_violations=violations, gate_veto=gate_veto,
             alpha=batch.alpha, consolidated=consolidated,
+            ledger_version=self.store.profiles[self.user_id].version,
             opponent_posterior=dict(self.opponent_posterior),
             traits=traits)
         self.history.append(record)
+        self._snapshots.append(self._take_snapshot(step=record.step))
         return record

@@ -1,22 +1,25 @@
-"""E2: live A/B series — PM-AR adaptive qwen35 vs its static twin.
+"""E2 series runner (generalised): adaptive bot vs its static twin.
 
-Pre-registered falsifiable questions:
+Subjects: qwen (drill-strong, slow) and llama (fast, shallow).
+Iteration knobs (budget, prior concentration, consolidation scale,
+credit scale) are CLI parameters so iteration 2 is a parameter
+change, not a rewrite. Playtest hooks: --kill-at-slot simulates a
+dead model backend for one adaptive slot (nonexistent Ollama model
+-> failed/degenerate match -> degraded step, no state mutation);
+--rollback-after-slot/--rollback-to-step exercises live rollback.
 
-H1  Adaptation helps late: the adaptive arm's mean returns margin
-    over matches 7–12 exceeds the static arm's over the same slots.
-H2  The trait-clause pathway works: the adaptive arm's command
-    rejection rate declines across the series.
-H3  Headline: adaptive W-D-L is at least the static twin's.
+Pre-registered questions (per subject/iteration):
+H1  adaptive late-series (second half) mean margin > static.
+H2  adaptive command-rejection rate declines across the series.
+H3  adaptive W-D-L >= static.
 
-Design: 12 slots (opponents scripted:hard / gemma-sft-balanced ×
-seeds 1–3 × both faction orders), v2 @ 12,000 ticks. Arms interleave
-(A_k, S_k share opponent/seed/faction) to control for box drift; the
-adaptive arm's state updates after each of its matches. Every match
-is replay-verified before it counts. The runner waits for the
-round-2 league to clear the box, checks portal courtesy before each
-match, and runs one match at a time.
+Design: slots = opponents x seeds x both faction orders, v2 @
+12,000 ticks, arms interleaved. Every match replay-verified before
+it counts. Waits for other league lanes to clear the box and checks
+portal courtesy before each match. Writes pmar_state.json after
+every adaptive step for the dashboard.
 
-Run on the Thor:  python3 e2_series.py [--dry-run]
+Run on the Thor:  python3 e2_series.py --subject qwen [--dry-run]
 """
 from __future__ import annotations
 
@@ -33,17 +36,21 @@ ROOT = Path("/home/caseydigennaro/neon-brass-thor")
 SYSTEM = ROOT / "system"
 NB = ROOT / "neon-brass"
 GODOT = ROOT / "tools" / "godot"
-BATCH_ID = "pmar-ab-20261219"
-OUT = SYSTEM / "results" / "batches" / BATCH_ID
 OLLAMA = "http://127.0.0.1:11434"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pm_ar.neon_brass.adaptive import AdaptiveBot  # noqa: E402
+from pm_ar.neon_brass.adaptive import GAME_BUDGET, AdaptiveBot  # noqa: E402
 from pm_ar.neon_brass.opponent import ArchetypeModel, match_samples  # noqa: E402
 from pm_ar.neon_brass.trace_loader import load_batch, load_match  # noqa: E402
+from pm_ar.schemas.profile import DivergenceBudget  # noqa: E402
 
-QWEN_BASE_WEIGHTS = [0.7, 0.075, 0.075, 0.075, 0.075]  # rusher-dominant prior
+SUBJECTS = {
+    "qwen": {"model": "qwen3.5:9b",
+             "base_weights": [0.7, 0.075, 0.075, 0.075, 0.075]},
+    "llama": {"model": "llama3.2:3b",
+              "base_weights": [0.075, 0.55, 0.25, 0.05, 0.075]},
+}
 GEMMA_STRATEGY = ("Play a balanced game. Keep 8 to 10 workers on brass, build a "
                   "barracks early and a factory when you can afford it. Train a "
                   "mix of infantry and tanks, keep them together, and attack "
@@ -64,39 +71,38 @@ def llm_controller(model: str, profile: str, strategy: str) -> dict:
 
 
 def opponent_controller(opp: str) -> dict:
-    if opp == "scripted:hard":
-        return {"type": "scripted", "level": "hard"}
+    if opp.startswith("scripted:"):
+        return {"type": "scripted", "level": opp.split(":", 1)[1]}
     return llm_controller("neon-brass-gemma", "gemma-sft-balanced", GEMMA_STRATEGY)
 
 
-def build_config(match_id: str, strategy: str, profile: str, opp: str,
-                 seed: int, faction_order: str) -> dict:
-    me = llm_controller("qwen3.5:9b", profile, strategy)
+def build_config(match_id: str, model: str, strategy: str, profile: str,
+                 opp: str, seed: int, faction_order: str, out: Path) -> dict:
+    me = llm_controller(model, profile, strategy)
     op = opponent_controller(opp)
     if faction_order == "hs":
         players = [{"faction": "hackers", "controller": me},
                    {"faction": "suits", "controller": op}]
-    else:  # "sh": our bot stays player 0, playing suits
+    else:
         players = [{"faction": "suits", "controller": me},
                    {"faction": "hackers", "controller": op}]
     return {"max_ticks": 12000, "time_mode": "fast", "speed": 1.0,
             "fixed_latency_ticks": 0, "headless": True, "ruleset": "v2",
             "seed": seed, "match_id": match_id, "players": players,
-            "trace_path": str(OUT / f"{match_id}.jsonl"),
-            "replay_path": str(OUT / "replays" / f"{match_id}.replay.json")}
+            "trace_path": str(out / f"{match_id}.jsonl"),
+            "replay_path": str(out / "replays" / f"{match_id}.replay.json")}
 
 
 def wait_for_box() -> None:
-    """Wait until round-2 league processes clear; portal courtesy check."""
     while True:
-        ps = subprocess.run(["pgrep", "-af", "league.py|round2.py"],
+        ps = subprocess.run(["pgrep", "-af", "league.py|round2.py|e2_series.py"],
                             capture_output=True, text=True).stdout
-        busy = [ln for ln in ps.splitlines() if "pmar" not in ln]
+        busy = [ln for ln in ps.splitlines()
+                if "pmar" not in ln and "e2_series" not in ln]
         if not busy:
             break
-        log(f"round-2 still on the box ({len(busy)} procs); waiting 120s")
+        log(f"other league lane on the box ({len(busy)} procs); waiting 120s")
         time.sleep(120)
-    # Portal courtesy: Casey's interactive use outranks us.
     while True:
         t0 = time.time()
         try:
@@ -112,8 +118,8 @@ def wait_for_box() -> None:
         time.sleep(120)
 
 
-def warm_models() -> None:
-    for tag in ("qwen3.5:9b", "neon-brass-gemma"):
+def warm_models(models) -> None:
+    for tag in models:
         body = json.dumps({"model": tag, "prompt": "OK", "stream": False,
                            "keep_alive": "60m"}).encode()
         req = urllib.request.Request(f"{OLLAMA}/api/generate", data=body,
@@ -126,26 +132,32 @@ def warm_models() -> None:
             log(f"WARM FAILED {tag}: {ex}")
 
 
-def run_match(config: dict) -> dict:
-    cfg_path = OUT / "configs" / f"{config['match_id']}.json"
+def run_match(config: dict, out: Path) -> dict:
+    cfg_path = out / "configs" / f"{config['match_id']}.json"
     cfg_path.parent.mkdir(parents=True, exist_ok=True)
-    (OUT / "replays").mkdir(parents=True, exist_ok=True)
+    (out / "replays").mkdir(parents=True, exist_ok=True)
     cfg_path.write_text(json.dumps(config, indent=1))
     cmd = [str(GODOT), "--headless", "--path", str(NB / "game"),
            "-s", "res://runner/cli_main.gd", "--", f"--match={cfg_path}"]
     log(f"run {config['match_id']}")
     t0 = time.time()
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+        rc, stdout, stderr = p.returncode, p.stdout, p.stderr
+    except subprocess.TimeoutExpired:
+        rc, stdout, stderr = -1, "", "match subprocess timed out (3600s)"
     wall = time.time() - t0
     summary = {}
     try:
-        summary = json.loads(p.stdout.strip().splitlines()[-1])
+        summary = json.loads(stdout.strip().splitlines()[-1])
     except Exception:  # noqa: BLE001
-        log(f"  no summary JSON (rc={p.returncode}): {p.stdout[-300:]} {p.stderr[-300:]}")
-    return {"wall_s": wall, "exit_code": p.returncode, "summary": summary}
+        log(f"  no summary JSON (rc={rc}): {stdout[-300:]} {stderr[-300:]}")
+    return {"wall_s": wall, "exit_code": rc, "summary": summary}
 
 
 def verify_replay(replay_path: str, expected_hash: str) -> bool:
+    if not expected_hash:
+        return False
     cmd = [str(GODOT), "--headless", "--path", str(NB / "game"),
            "-s", "res://runner/cli_main.gd", "--", f"--verify-replay={replay_path}"]
     try:
@@ -183,28 +195,37 @@ def match_metrics(trace_path: str, player: int = 0) -> dict:
     }
 
 
-def schedule() -> list[dict]:
-    slots = []
-    for seed in (1, 2, 3):
-        for opp in ("scripted:hard", "gemma-sft-balanced"):
-            for fo in ("hs", "sh"):
-                slots.append({"seed": seed, "opponent": opp, "faction_order": fo})
-    return slots
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--subject", choices=sorted(SUBJECTS), default="qwen")
+    ap.add_argument("--batch-id", default=None)
+    ap.add_argument("--opponents", default="scripted:hard,gemma-sft-balanced")
+    ap.add_argument("--seeds", default="1,2,3")
+    ap.add_argument("--budget-kl", type=float, default=GAME_BUDGET.max_kl_from_prior)
+    ap.add_argument("--budget-l2", type=float, default=GAME_BUDGET.max_adapter_l2)
+    ap.add_argument("--prior-concentration", type=float, default=8.0)
+    ap.add_argument("--consolidation-scale", type=float, default=12.0)
+    ap.add_argument("--credit-scale", type=float, default=2.0)
+    ap.add_argument("--kill-at-slot", type=int, default=0,
+                    help="playtest: adaptive slot N runs with a dead backend")
+    ap.add_argument("--rollback-after-slot", type=int, default=0)
+    ap.add_argument("--rollback-to-step", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-wait", action="store_true")
     args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    results_path = OUT / "e2_results.json"
-    results: dict = {"batch_id": BATCH_ID, "slots": [], "started": None}
+
+    subj = SUBJECTS[args.subject]
+    batch_id = args.batch_id or f"pmar-ab-{args.subject}-20261219"
+    out = SYSTEM / "results" / "batches" / batch_id
+    out.mkdir(parents=True, exist_ok=True)
+    results_path = out / "e2_results.json"
+    state_path = out / "pmar_state.json"
+    results: dict = {"batch_id": batch_id, "slots": [], "events": [],
+                     "started": None, "config": vars(args)}
     if results_path.exists():
         results = json.loads(results_path.read_text())
     done_ids = {s["match_id"] for s in results["slots"]}
 
-    # Archetype model from the existing corpus (opponent posterior).
     corpus = []
     for batch in ("league-20261219-a", "playtest-20261219", "league-20261219-b"):
         d = SYSTEM / "results" / "batches" / batch
@@ -213,62 +234,138 @@ def main() -> int:
     arch_model = ArchetypeModel.fit([(f, a) for f, a, _ in match_samples(corpus)])
     log(f"archetype model fit on {len(corpus)} matches")
 
-    bot = AdaptiveBot("pmar-qwen-adaptive", QWEN_BASE_WEIGHTS,
-                      archetype_model=arch_model)
+    budget = DivergenceBudget(max_adapter_l2=args.budget_l2,
+                              max_kl_from_prior=args.budget_kl,
+                              max_parcel_shift=GAME_BUDGET.max_parcel_shift,
+                              min_episodes_for_high_rank=50)
+    bot = AdaptiveBot(f"pmar-{args.subject}-adaptive", subj["base_weights"],
+                      archetype_model=arch_model, budget=budget,
+                      prior_concentration=args.prior_concentration,
+                      consolidation_scale=args.consolidation_scale,
+                      credit_scale=args.credit_scale)
     static_prompt = bot.base_prompt
+    log(f"subject={args.subject} model={subj['model']} batch={batch_id}")
     log(f"static twin prompt == adaptive start prompt: {static_prompt[:60]}...")
 
+    def write_state() -> None:
+        st = bot.state_dict()
+        st["batch_id"] = batch_id
+        st["subject"] = args.subject
+        st["model"] = subj["model"]
+        st["updated"] = datetime.now(timezone.utc).isoformat()
+        state_path.write_text(json.dumps(st, indent=1))
+
+    write_state()
     if not args.skip_wait and not args.dry_run:
         wait_for_box()
     if not args.dry_run:
-        warm_models()
-    results["started"] = datetime.now(timezone.utc).isoformat()
+        warm_models({subj["model"], "neon-brass-gemma"})
+    results["started"] = results.get("started") or datetime.now(timezone.utc).isoformat()
 
-    for slot_idx, slot in enumerate(schedule(), start=1):
+    slots = []
+    for seed in [int(s) for s in args.seeds.split(",")]:
+        for opp in args.opponents.split(","):
+            for fo in ("hs", "sh"):
+                slots.append({"seed": seed, "opponent": opp, "faction_order": fo})
+
+    for slot_idx, slot in enumerate(slots, start=1):
         for arm in ("adaptive", "static"):
             mid = (f"pmar-{arm}_vs_{slot['opponent'].replace(':', '-')}"
                    f"__{slot['faction_order']}__s{slot['seed']}")
             if mid in done_ids:
                 log(f"skip done {mid}")
                 if arm == "adaptive":
-                    # Rebuild adaptation state from the recorded trace.
-                    bot.observe_match(load_match(OUT / f"{mid}.jsonl"), 0,
-                                      slot["opponent"], ts=float(slot_idx))
+                    trace = out / f"{mid}.jsonl"
+                    if trace.exists():
+                        bot.observe_match(load_match(trace), 0,
+                                          slot["opponent"], ts=float(slot_idx))
+                    else:
+                        bot.observe_failed(mid, slot["opponent"],
+                                           "trace missing on resume",
+                                           ts=float(slot_idx))
+                    write_state()
                 continue
             strategy = bot.current_prompt if arm == "adaptive" else static_prompt
-            profile = "pmar-qwen-adaptive" if arm == "adaptive" else "pmar-qwen-static"
-            config = build_config(mid, strategy, profile, slot["opponent"],
-                                  slot["seed"], slot["faction_order"])
+            profile = f"pmar-{args.subject}-{arm}"
+            model = subj["model"]
+            killed = (arm == "adaptive" and args.kill_at_slot == slot_idx)
+            if killed:
+                model = "pmar-dead-backend"
+                log(f"PLAYTEST KILL: slot {slot_idx} adaptive runs with "
+                    f"dead backend model {model!r}")
+            config = build_config(mid, model, strategy, profile,
+                                  slot["opponent"], slot["seed"],
+                                  slot["faction_order"], out)
             if args.dry_run:
                 log(f"DRY {mid} strategy={strategy[:80]}...")
                 continue
             wait_for_box()
-            run = run_match(config)
-            trace_path = config["trace_path"]
-            metrics = match_metrics(trace_path, player=0)
-            verified = verify_replay(config["replay_path"],
-                                     metrics["final_hash_hex"] or "")
-            entry = {"slot": slot_idx, "arm": arm, "match_id": mid,
-                     **slot, **metrics, "verified": verified,
-                     "wall_s": run["wall_s"]}
-            if arm == "adaptive":
-                rec = bot.observe_match(load_match(trace_path), 0,
-                                        slot["opponent"], ts=float(slot_idx))
-                entry["adaptation"] = {
-                    "weights_before": rec.weights_before,
-                    "weights_after": rec.weights_after,
-                    "kl_from_prior": rec.kl_from_prior,
-                    "prompt_distance_from_base": rec.prompt_distance_from_base,
-                    "alpha": rec.alpha, "consolidated": rec.consolidated,
-                    "guard_violations": rec.guard_violations,
-                    "gate_veto": rec.gate_veto, "traits": rec.traits,
-                    "opponent_posterior": rec.opponent_posterior,
-                    "prompt_next": bot.current_prompt,
-                }
+            run = run_match(config, out)
+            trace_path = Path(config["trace_path"])
+            entry = {"slot": slot_idx, "arm": arm, "match_id": mid, **slot,
+                     "wall_s": run["wall_s"], "exit_code": run["exit_code"],
+                     "killed_backend": killed}
+            if trace_path.exists() and trace_path.stat().st_size > 0:
+                metrics = match_metrics(str(trace_path), player=0)
+                verified = verify_replay(config["replay_path"],
+                                         metrics["final_hash_hex"] or "")
+                entry.update(metrics)
+                entry["verified"] = verified
+                if arm == "adaptive":
+                    rec = bot.observe_match(load_match(trace_path), 0,
+                                            slot["opponent"],
+                                            ts=float(slot_idx))
+                    entry["adaptation"] = {
+                        "weights_before": rec.weights_before,
+                        "weights_after": rec.weights_after,
+                        "kl_from_prior": rec.kl_from_prior,
+                        "prompt_distance_from_base": rec.prompt_distance_from_base,
+                        "alpha": rec.alpha, "consolidated": rec.consolidated,
+                        "guard_violations": rec.guard_violations,
+                        "gate_veto": rec.gate_veto, "traits": rec.traits,
+                        "opponent_posterior": rec.opponent_posterior,
+                        "degraded": rec.degraded,
+                        "failure_reason": rec.failure_reason,
+                        "ledger_version": rec.ledger_version,
+                        "prompt_next": bot.current_prompt,
+                    }
+                    write_state()
+            else:
+                entry.update({"outcome": "failed", "margin": 0.0,
+                              "verified": False, "decisions": 0,
+                              "rejection_rate": 0.0, "median_latency_ms": 0})
+                if arm == "adaptive":
+                    rec = bot.observe_failed(
+                        mid, slot["opponent"],
+                        f"no trace produced (exit {run['exit_code']})",
+                        ts=float(slot_idx))
+                    entry["adaptation"] = {
+                        "degraded": True,
+                        "failure_reason": rec.failure_reason,
+                        "weights_after": rec.weights_after,
+                        "ledger_version": rec.ledger_version,
+                        "prompt_next": bot.current_prompt,
+                    }
+                    write_state()
             results["slots"].append(entry)
             results_path.write_text(json.dumps(results, indent=1))
-            log(f"done {mid}: {metrics['outcome']} margin={metrics['margin']:.2f} "
-                f"rej={metrics['rejection_rate']:.3f} verified={verified}")
+            log(f"done {mid}: {entry['outcome']} margin={entry['margin']:.2f} "
+                f"rej={entry.get('rejection_rate', 0):.3f} "
+                f"verified={entry['verified']}")
+        if args.rollback_after_slot == slot_idx:
+            rec = bot.rollback_to_step(args.rollback_to_step,
+                                       ts=float(slot_idx) + 0.5)
+            results["events"].append(
+                {"type": "rollback", "after_slot": slot_idx,
+                 "to_step": args.rollback_to_step,
+                 "weights_after": rec.weights_after,
+                 "prompt_next": bot.current_prompt})
+            results_path.write_text(json.dumps(results, indent=1))
+            write_state()
+            log(f"PLAYTEST ROLLBACK after slot {slot_idx} -> step "
+                f"{args.rollback_to_step}; prompt now: "
+                f"{bot.current_prompt[:80]}...")
+    write_state()
     log("E2 series complete")
     return 0
 
