@@ -1,0 +1,31 @@
+{
+ "isolation": {
+  "passed": true,
+  "noisy_alpha": 0.10296940979072766,
+  "trait_vector_unchanged": true,
+  "hypothesis_weights_unchanged": true,
+  "mixture_unchanged": true,
+  "consolidated": false
+ },
+ "reversal": {
+  "passed": true,
+  "build_rejections_weight_phase1": 0.75,
+  "build_rejections_weight_phase2": 0.5,
+  "slow_thinking_weight_phase2": 0.75
+ },
+ "quarantine": {
+  "passed": true,
+  "quarantine_fired_at_reading": 9,
+  "tau_after_quarantined_ingest": 0.0
+ },
+ "rollback": {
+  "passed": true,
+  "rolled_back_to_version": 2,
+  "exact": true
+ },
+ "opponent_switch": {
+  "passed": true,
+  "posterior_rusher_after_rush_match": 1.0,
+  "posterior_turtle_after_turtle_match": 1.0
+ }
+}

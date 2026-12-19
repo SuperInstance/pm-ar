@@ -1,0 +1,93 @@
+{
+ "matches": 32,
+ "batches": [
+  "league-20261219-a",
+  "playtest-20261219"
+ ],
+ "e1a_opponent_id": {
+  "horizons": {
+   "500": {
+    "accuracy": 0.765625,
+    "majority_baseline": 0.34375,
+    "n": 64
+   },
+   "1000": {
+    "accuracy": 0.84375,
+    "majority_baseline": 0.34375,
+    "n": 64
+   },
+   "2000": {
+    "accuracy": 0.96875,
+    "majority_baseline": 0.34375,
+    "n": 64
+   },
+   "3000": {
+    "accuracy": 0.96875,
+    "majority_baseline": 0.34375,
+    "n": 64
+   }
+  },
+  "crossing_0.8": {
+   "crossed_fraction": 1.0,
+   "median_tick": 250.0,
+   "n": 64
+  },
+  "archetype_counts": {
+   "turtle": 14,
+   "balanced": 14,
+   "scripted": 22,
+   "rusher": 14
+  }
+ },
+ "e1a_confusion_2000": {
+  "balanced->balanced": 14,
+  "rusher->rusher": 14,
+  "scripted->scripted": 22,
+  "turtle->balanced": 1,
+  "turtle->turtle": 13
+ },
+ "e1b_identifiability": {
+  "accuracy": 0.984375,
+  "chance": 0.16666666666666666,
+  "majority": 0.21875,
+  "n": 64.0,
+  "classes": 6.0,
+  "label_counts": {
+   "profile:llama32-turtle": 14,
+   "profile:nemotron30-balanced": 8,
+   "scripted:easy": 8,
+   "scripted:hard": 14,
+   "profile:qwen35-rusher": 14,
+   "profile:gemma-sft-balanced": 6
+  }
+ },
+ "e1b_ablations": {
+  "full": 0.984375,
+  "behaviour_only_no_latency": 0.921875,
+  "latency_only": 0.484375
+ },
+ "e1c_sessionizer": {
+  "tolerance_decisions": 5,
+  "consecutive_th0.05": {
+   "recall": 0.3157894736842105,
+   "precision": 0.7333333333333333,
+   "f1": 0.4414715719063545,
+   "boundaries": 105,
+   "transitions": 190
+  },
+  "anchored_th0.05": {
+   "recall": 0.4631578947368421,
+   "precision": 0.6052631578947368,
+   "f1": 0.5247601763028261,
+   "boundaries": 190,
+   "transitions": 190
+  },
+  "anchored_th0.10": {
+   "recall": 0.4052631578947368,
+   "precision": 0.6302521008403361,
+   "f1": 0.4933156793234528,
+   "boundaries": 119,
+   "transitions": 190
+  }
+ }
+}

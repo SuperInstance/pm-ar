@@ -1,0 +1,166 @@
+# PM-AR: Precision-Mapped Agentic Runtime
+
+**Question:** can neuroimaging precision-mapping mechanisms — group-prior
+individualised parcellation (GPIP), multi-session hierarchical Bayesian
+modelling (MS-HBM), functional hyperalignment, developmental divergence —
+make an LLM-agent simulator better?
+
+**Testbed:** [Neon Brass](https://github.com/SuperInstance/neon-brass-thor),
+an open-source RTS where language models play through tool calls. Every
+decision is traced; every match replay re-runs to the same hash. That makes
+it a rare thing: an agent environment where adaptation claims can be
+*falsified*, not just asserted.
+
+**Short answer so far:** the opponent is identifiable almost perfectly from
+two thousand ticks of behaviour (96.9% leave-one-match-out vs a 34% majority
+baseline), bots are identifiable from anonymised traces at 98.4% (92.2% with
+all latency features removed), and the state–trait machinery holds under
+adversarial streams. Whether cross-match adaptation actually wins more games
+is being measured in a live A/B series (E2, below).
+
+## Layout
+
+```text
+pm_ar/
+├── schemas/       # TurnTrace, EditDiff, StatePacket, EvidenceBatch,
+│                  # CohortPrior, TraitHypothesis, DivergenceBudget,
+│                  # ParcelBoundary, AdapterMixture, ExecutionPlan
+├── telemetry/     # sessionizer (consecutive + anchored), hypothesis tracer
+├── store/         # hierarchical Bayesian store, rollback ledger
+├── adaptation/    # basis bank (ModelBackend protocol), mixture head,
+│                  # parcellated router
+├── runtime/       # engine (single-pass + BMA), consensus gate,
+│                  # divergence guard
+├── eval/          # identifiability, edit-distance utility, drift bench
+└── neon_brass/    # game adapter: trace loader, phase parcels, opponent
+                   # archetypes, prompt-level strategy bases, adaptive bot
+experiments/       # e1 (offline), e2_series (live A/B), e3_drift (adversarial)
+tests/             # 28 deterministic tests, mock backends only
+```
+
+The core package is game-agnostic and runs its whole test suite against a
+stub tensor backend — no model weights, no external calls. The Neon Brass
+adapter maps game traces onto the same contracts.
+
+## The mapping (PM-AR → Neon Brass)
+
+| PM-AR concept | Neon Brass realisation |
+|---|---|
+| TurnTrace | one issued tool-call command (command grain) or one decision (regime grain) |
+| `user_edit_diff` (override signal) | command rejected by the game engine — build orders reject at 63% in round 1 |
+| `tool_abandoned` | decision timed out |
+| Session | one match (strategy is fixed at match start) |
+| Parcels (GPIP atlas) | game phases: opening_economy, expansion, skirmish, siege, retreat — derived from trace features |
+| Hypothesis tracer | self-weakness hypotheses (build rejections, slow thinking, wait-heavy, economy neglect) + opponent archetypes (rusher / turtle / balanced / scripted) |
+| Adapter bank | five strategy text bases (rusher, turtle, balanced, harasser, sieger) mixed by Dirichlet weights into a synthesised strategy prompt |
+| Divergence budget | KL + weight-L2 vs the bot's base-profile prior, clamped by the guard |
+| Consensus gate | synthesised prompts must keep a worker floor, a barracks plan, and HQ attack intent — veto keeps the previous prompt |
+| Developmental stages | stage 0 = base profile; stage 1 = mixture adaptation; stage 2 (residual/LoRA) gated behind 50 episodes, not exercised in this pass |
+
+## Experiments
+
+### E1 — Offline trace analysis (32 matches, 64 player-samples, leave-one-match-out)
+
+**E1a Opponent identification.** Predict a player's archetype from their
+first N ticks:
+
+| Horizon | Accuracy | Majority baseline |
+|---|---|---|
+| 500 ticks | 76.6% | 34.4% |
+| 1000 ticks | 84.4% | 34.4% |
+| 2000 ticks | **96.9%** | 34.4% |
+| 3000 ticks | 96.9% | 34.4% |
+
+One error in 64 at 2000 ticks (a turtle read as balanced). The true
+archetype's posterior crosses 0.8 by tick 250 at the median. **Verdict:
+opponent modelling is not the bottleneck — the signal is there almost
+immediately.** Any adaptive bot that fails to use it is leaving wins on the
+table.
+
+**E1b Identifiability.** Nearest-centroid attribution of anonymised
+(match, player) feature vectors to seat labels: **98.4%** vs 16.7% chance.
+Ablation: behaviour-only features (all latency removed) still give 92.2%;
+latency alone gives 48.4%. Bots have behavioural fingerprints, not just
+speed signatures — the precondition for per-bot trait modelling is real.
+
+**E1c Sessionizer vs phase parcels.** Parcel-blind boundary detection over
+the phase-feature stream recovers only ~46% of phase transitions (best
+F1 ≈ 0.53, anchored variant). **Verdict: a clean negative.** Game phases
+are threshold crossings of smooth curves, not topic jumps; consecutive-turn
+shift detection is the wrong instrument, and the state-based parcel
+classifier is the right one. (An early version of this test fed the
+sessionizer the parcel labels and scored 100% — circular, caught and
+discarded. The anchored/session-centroid variant, added after this finding,
+improves F1 by ~0.08 but does not transform it.)
+
+### E3 — Drift bench (adversarial synthetic streams)
+
+| Assertion | Result |
+|---|---|
+| StatePacket isolation: one short noisy match moves no trait, no hypothesis weight, no mixture weight | **Pass** (noisy-session α = 0.10, gate held) |
+| Stale-preference reversal: build-rejection trait rises 0.50 → 0.75 when present, decays to 0.50 when gone; new slow-thinking weakness picked up at 0.75 | **Pass** |
+| Quarantine: held-out regression fires quarantine; store then refuses trait movement (τ stays 0) | **Pass** |
+| Rollback restores the prior profile exactly | **Pass** (byte-identical trait vector) |
+| Opponent switch mid-series flips the posterior (and counter clause) within one match | **Pass** |
+
+Two real bugs were found and fixed by this bench before it went green:
+sparse-signal dilution (a 90% build-rejection rate averaged over all turns
+scored 0.09 and never corroborated — scorers now return `None` on
+evidence-free turns) and dominant-tool trace grain (a build order riding
+alongside a gather order vanished from per-decision traces, starving the
+same hypothesis of contradictions — evidence now uses per-command traces).
+
+### E2 — Live A/B series (running)
+
+Adaptive qwen3.5:9b (PM-AR mixture over strategy bases, updated between
+matches) vs its static rusher twin. 12 slots: opponents scripted:hard and
+the fine-tuned Gemma specialist × seeds 1–3 × both faction orders, v2 @
+12,000 ticks, arms interleaved, every match replay-verified. Pre-registered
+questions: (H1) adaptive late-series margin > static; (H2) adaptive
+rejection rate declines across the series; (H3) adaptive W-D-L ≥ static.
+Results land in `experiments/e2_results.json` and are summarised here when
+the series completes.
+
+## Design decisions and dead ends
+
+- **Consolidation scale is a domain knob.** α ∝ |T_s|·(1−H(w)) with scale
+  25 suits chat turns; game decisions are sparse steps, so the adapter uses
+  scale 12. Without this, real matches consolidated at α ≈ 0.2 and traits
+  never corroborated.
+- **All permanent adaptation flows through the α gate** — mixture weights
+  included. An early version let sub-α sessions nudge the mixture; the E3
+  isolation check caught it (mixture moved on noise) and the gate now
+  covers every permanent update.
+- **Adapter L2 is prior-relative** (‖ΔW_u − ΔW_prior‖), like the KL term.
+  Absolute L2 made even the pure prior "over budget" whenever basis norms
+  were large — divergence means drift *from* the prior.
+- **Game budget is wider than the spec default** (KL 0.30 vs 0.15, L2 0.45
+  vs 0.25): prompt-level mixtures need room to move measurably inside a
+  12-match series. The budget is still enforced and every clamp is recorded.
+- **LoRA bases are stubbed behind `ModelBackend`.** The prompt-level bank
+  gets the mixture/routing/gating machinery exercised end-to-end today;
+  the Gemma SFT checkpoints are the candidate weight-space bases for a
+  later phase. No LoRA training in this pass.
+- **Two trace grains.** Per-decision traces suit regime analysis;
+  per-command traces suit hypothesis evidence. Conflating them caused the
+  dominant-tool bug above.
+
+## Running it
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pytest numpy
+.venv/bin/python -m pytest tests/ -q          # 28 tests
+.venv/bin/python experiments/e3_drift.py      # drift bench
+.venv/bin/python -m pm_ar.neon_brass.e1 data/traces   # E1 (needs trace corpus)
+```
+
+E2 runs on the Thor fleet box (`experiments/e2_series.py`); it waits for
+the league lane to clear, checks portal courtesy before each match, and
+verifies every replay before counting it.
+
+## Provenance
+
+Architecture supplied by Casey DiGennaro (2026-12-19), implemented and
+tested against the Neon Brass fleet league
+([SuperInstance/neon-brass-thor](https://github.com/SuperInstance/neon-brass-thor)).
+MIT licensed.

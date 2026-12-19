@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pm-ar"
+version = "0.1.0"
+description = "Precision-Mapped Agentic Runtime (PM-AR): precision-mapping mechanisms (GPIP, MS-HBM, hyperalignment, developmental divergence) for LLM agent adaptation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["pm_ar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
