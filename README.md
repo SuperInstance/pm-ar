@@ -168,16 +168,17 @@ MIT licensed.
 ## Cross-programme coordination
 
 - **Serving configuration**: the Gemma programme's Jetson back-end
-  efficiency track will publish `system/results/serving-config.md`
-  in neon-brass-thor. PM-AR adopts it for A/B matches from the next
-  series boundary after it lands (switching mid-series would break
-  within-series A/B comparability; the boundary rule keeps latency
-  numbers comparable across programmes without invalidating a
-  running series). The serving configuration in force is recorded
-  in each batch's `config` block. Iteration 1 (batch
-  `pmar-ab-20261219`) runs on the pre-existing Ollama serving
-  (qwen3.5:9b / neon-brass-gemma GGUF, max_think_ms 20000,
-  max_tokens 384) unless the config lands before its first match.
+  efficiency track published `system/results/serving-config.md` in
+  neon-brass-thor on 2026-12-19 (fetched copy:
+  `docs/serving-config-adopted.md`). At publication the
+  recommendation was still pending measurement and the only filled
+  row was the baseline — Ollama q4_0, ~1050 ms/decision median —
+  which is exactly the serving PM-AR already uses, so iteration 1
+  adopts the baseline explicitly and records it in the batch
+  `serving` block. When the recommendation lands, PM-AR adopts it
+  from the next series boundary (switching mid-series would break
+  within-series A/B comparability). Latency is reported as median
+  `latency_ms` from traces, matching the shared method note.
 - **Shared LoRA evidence**: `system/results/gemma-lora-notes.md` in
   neon-brass-thor carries both programmes' LoRA evidence. The Gemma
   lane's failure class 1 (resource-blind ordering, cant_afford

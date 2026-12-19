@@ -221,7 +221,18 @@ def main() -> int:
     results_path = out / "e2_results.json"
     state_path = out / "pmar_state.json"
     results: dict = {"batch_id": batch_id, "slots": [], "events": [],
-                     "started": None, "config": vars(args)}
+                     "started": None, "config": vars(args),
+                     "serving": {
+                         "backend": "ollama",
+                         "base_url": OLLAMA,
+                         "subject_model": subj["model"],
+                         "gemma_model": "neon-brass-gemma (q4_0 GGUF)",
+                         "max_think_ms": 20000, "max_tokens": 384,
+                         "serving_config_ref": "neon-brass-thor "
+                         "system/results/serving-config.md — baseline "
+                         "row (Ollama q4_0) adopted; recommendation "
+                         "pending measurement at series start",
+                     }}
     if results_path.exists():
         results = json.loads(results_path.read_text())
     done_ids = {s["match_id"] for s in results["slots"]}
