@@ -164,3 +164,23 @@ Architecture supplied by Casey DiGennaro (2026-12-19), implemented and
 tested against the Neon Brass fleet league
 ([SuperInstance/neon-brass-thor](https://github.com/SuperInstance/neon-brass-thor)).
 MIT licensed.
+
+## Cross-programme coordination
+
+- **Serving configuration**: the Gemma programme's Jetson back-end
+  efficiency track will publish `system/results/serving-config.md`
+  in neon-brass-thor. PM-AR adopts it for A/B matches from the next
+  series boundary after it lands (switching mid-series would break
+  within-series A/B comparability; the boundary rule keeps latency
+  numbers comparable across programmes without invalidating a
+  running series). The serving configuration in force is recorded
+  in each batch's `config` block. Iteration 1 (batch
+  `pmar-ab-20261219`) runs on the pre-existing Ollama serving
+  (qwen3.5:9b / neon-brass-gemma GGUF, max_think_ms 20000,
+  max_tokens 384) unless the config lands before its first match.
+- **Shared LoRA evidence**: `system/results/gemma-lora-notes.md` in
+  neon-brass-thor carries both programmes' LoRA evidence. The Gemma
+  lane's failure class 1 (resource-blind ordering, cant_afford
+  rejections) is the same target as PM-AR's prompt-level
+  `build_rejections` trait; E2's H2 tests the prompt route while
+  the Gemma lane tests the weight route, on the same metric.
