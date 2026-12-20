@@ -61,7 +61,8 @@ BASES: dict[str, dict[str, str]] = {
     },
     "sieger": {
         "lead": "Build a siege economy. Keep 10 to 12 workers on brass, build "
-                "a factory early, and mass tanks with infantry support. Do not "
+                "a barracks and a factory early, and mass tanks with infantry "
+                "support. Do not "
                 "attack until you have overwhelming force, then move as one "
                 "army straight at their hq and finish the game in a single "
                 "push.",
