@@ -118,7 +118,8 @@ def harness_hash() -> str:
 BUSY_PATTERN = (r"league\.py|round2\.py|harness/profiles\.py|"
                 r"harness/scenarios\.py|tools/godot|census")
 WAITER_MARKERS = ("run-post-round2", "run_league_phase",
-                  "round2-finisher", "e2_series", "pmar")
+                  "round2-finisher", "e2_series", "pmar",
+                  "census_gapfill")  # guarded gap-harvester: yields to godot matches; its own godot smokes still match BUSY_PATTERN
 
 
 def wait_for_box() -> None:
