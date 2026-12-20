@@ -95,7 +95,10 @@ BUSY_PATTERN = (r"league\.py|round2\.py|harness/profiles\.py|"
                 r"harness/scenarios\.py|tools/godot|census|e2_series\.py|"
                 r"league_bracket\.py|run_batch\.py")
 WAITER_MARKERS = ("run-post-round2", "run_league_phase", "round2-finisher",
-                  "census_gapfill")
+                  "census_gapfill", "census_additions", "census_loop",
+                  "census-items")
+# census waiters mirror e2_series (guarded gap-harvesters; their godot
+# smokes still block via tools/godot).
 
 
 def log(msg: str) -> None:
