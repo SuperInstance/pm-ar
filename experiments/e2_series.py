@@ -119,7 +119,13 @@ BUSY_PATTERN = (r"league\.py|round2\.py|harness/profiles\.py|"
                 r"harness/scenarios\.py|tools/godot|census")
 WAITER_MARKERS = ("run-post-round2", "run_league_phase",
                   "round2-finisher", "e2_series", "pmar",
-                  "census_gapfill")  # guarded gap-harvester: yields to godot matches; its own godot smokes still match BUSY_PATTERN
+                  "census_gapfill", "census_additions", "census_loop")
+# census_gapfill / census_additions (+ its census_loop driver) are guarded
+# gap-harvesters: their probes yield to live LLM godot matches and their
+# smokes need a sustained all-clear, so waiting on their mere existence
+# deadlocks E2 (found live 2026-12-20 14:33Z after round2.done: census
+# loop passes + 600s sleeps keep a census proc alive indefinitely).
+# Their own godot smokes still match BUSY_PATTERN via tools/godot.
 
 
 def wait_for_box() -> None:
