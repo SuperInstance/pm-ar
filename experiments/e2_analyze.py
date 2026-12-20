@@ -9,14 +9,6 @@ and emits:
      from the replay files themselves (authoritative), W-D-L table over
      verified-ok matches only (the exporter's cross-check basis).
 
-NOTE (2026-12-20): for plane emission use experiments/e2_standings.py
-— it re-verifies replays under Godot, cross-checks slot/trace/replay
-hashes and seats, derives the season from the batch configs, registers
-the static profile, and caches verifications for resumable re-runs.
-This script's --standings mode trusts the runner's recorded verified
-flags and hardcodes parts of the table; it is kept for the analysis
-report, not as the plane path.
-
 Usage (on Thor):
   python3 e2_analyze.py --batch pmar-ab-20261219 --subject qwen \
       --md-out experiments/e2_qwen_results.md --standings
@@ -189,12 +181,54 @@ def main() -> int:
     L("|---|---|---|---|---|---|")
     for s in ad:
         a = s.get("adaptation") or {}
-        wa_ = a.get("weights_after") or {}
-        wstr = "/".join(f"{wa_.get(k, float('nan')):.2f}" for k in ARCH) if wa_ else "—"
+        wa_ = a.get("weights_after") or []
+        if isinstance(wa_, dict):
+            wa_ = [wa_.get(k, float("nan")) for k in ARCH]
+        wstr = "/".join(f"{v:.2f}" for v in wa_) if wa_ else "—"
         L(f"| {s['slot']} | {s['opponent']} | {s['outcome']} | {wstr} | "
           f"{a.get('kl_from_prior', float('nan')):.3f} | {a.get('alpha', float('nan')):.3f} |")
     L("")
     L(f"Final adaptive prompt: \"{state.get('prompt')}\"")
+    L("")
+    # Sieger-lead confound accounting (qwen series ran the pre-fix sieger
+    # lead: sieger-dominant generations were consensus-gate-vetoed).
+    si = ARCH.index("sieger")
+    def sieger_after(s):
+        a = s.get("adaptation") or {}
+        wa_ = a.get("weights_after") or []
+        if isinstance(wa_, dict):
+            return wa_.get("sieger")
+        return wa_[si] if len(wa_) > si else None
+    def sieger_before(s):
+        a = s.get("adaptation") or {}
+        wb = a.get("weights_before") or []
+        if isinstance(wb, dict):
+            return wb.get("sieger")
+        return wb[si] if len(wb) > si else None
+    sieger_moves = []
+    for s in ad:
+        sb, sa = sieger_before(s), sieger_after(s)
+        if sb is not None and sa is not None:
+            sieger_moves.append((s["slot"], sa - sb,
+                                 bool((s.get("adaptation") or {}).get("gate_veto"))))
+    L("### Sieger-ward movement (pre-fix sieger-lead confound check)")
+    L("")
+    L("- Sieger weight by step: prior "
+      f"{base['sieger']:.3f} → " + ", ".join(
+          f"s{s['slot']}={sieger_after(s):.3f}" for s in ad
+          if sieger_after(s) is not None))
+    vetoed_sieger = [m for m in sieger_moves if m[2] and m[1] > 0]
+    L(f"- Steps with sieger-ward movement: "
+      f"{sum(1 for m in sieger_moves if m[1] > 0)}/{len(sieger_moves)}; "
+      f"gate-vetoed steps: {sum(1 for m in sieger_moves if m[2])}; "
+      f"vetoed sieger-ward steps: {len(vetoed_sieger)}"
+      + (f" (slots {[m[0] for m in vetoed_sieger]})" if vetoed_sieger else ""))
+    L("- Confound status: " + (
+        "sieger-ward adaptation was structurally blocked in this series "
+        "(vetoed sieger-ward steps present); H1/H2 read with that named."
+        if vetoed_sieger else
+        "no sieger-ward step was vetoed; the pre-fix sieger lead did not "
+        "bind in this series (veto requires a sieger-dominant generation)."))
     L("")
     L("## Verification & integrity")
     L("")
