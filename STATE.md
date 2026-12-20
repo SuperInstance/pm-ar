@@ -15,7 +15,7 @@ _Last updated: 2026-12-20 (continuation agent, after predecessor context-overflo
 
 1. E2 qwen series -> numbers (adaptive vs static W/D/L, rejection rates, weight trajectories).
 2. E2 llama32 second subject (--subject llama).
-3. League entry: adaptive bot into a league bracket (experiments/league_bracket.py exists; verify + run). Plane traits ride ingest automatically (pmar_state.json -> trait_hypotheses/mixture_weights, version pmar-ledger-<n>); verify public bot page shows traits.
+3. League entry: **PREPPED 2026-12-20, ready to run when E2 qwen completes** (docs/league-entry.md). Bracket rebuilt: profile name = user_id pmar-qwen-adaptive (pre-prep name pmar-adaptive-qwen would have lost trait attachment), star matrix 36 matches (6 field seats x seeds 1-3 x both faction orders, v2 @12000, batch pmar-bracket-qwen-e2), replay verification + league-format standings via league.py machinery. Dry-run 15/15 PASS against step-0 state; exporter leg proven on a synthetic bracket batch (traits attach, version pmar-ledger-<n>, Glicko computes, 0 errors). Season pre-registered in neon-brass-thor exporter + ROUND_DEFS entry. Run: python3 experiments/league_bracket.py --state <pmar-ab-20261219>/pmar_state.json (refuses step-0). Remaining: run it (~8-11 h serial, book Thor window), then verify public bot page shows traits.
 4. Cold-user playtest PLAYTEST-PMAR.md (zero-shot agent, PLAYTEST.md standard; kill/rollback hooks exist: --kill-at-slot, --rollback-after-slot).
 5. Highlights package: replay frames captioned with bot beliefs + trajectory charts (experiments/highlights_trajectory.py) + dashboard shots. Real artifacts only.
 6. Final verdict: what PM-AR measurably bought (or didn't), deficits owned.
