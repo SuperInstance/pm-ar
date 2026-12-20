@@ -259,8 +259,29 @@ def dry_controllers(state: dict) -> tuple[dict[str, dict], list[str]]:
     return controllers, problems
 
 
-def godot_controllers(profile_name: str) -> dict[str, dict]:
-    """Controllers as the game builds them (real-run source of truth)."""
+def e2_llm_controller(model: str, profile: str, strategy: str) -> dict:
+    """Exact E2 serving controller (mirror of e2_series.llm_controller).
+
+    The bracket adaptive seat is built directly, not via the game
+    profile loader: the loader caps profile prompts at 600 chars
+    (docs/orders.md), while E2 adapted prompts legitimately grow past
+    it (qwen final: 1158 chars) and E2 match configs carried them
+    directly (slot 12 ran and replay-verified at 1158 chars). Building
+    the controller directly keeps the bracket measuring the exact
+    converged prompt under the exact E2 serving shape. The profile .md
+    is still written as the human record; the loader per-profile error
+    for it is expected and harmless.
+    """
+    return {"advisor": False, "advisor_pick": False, "backend": "ollama",
+            "base_url": "http://127.0.0.1:11434", "max_commands": 12,
+            "max_think_ms": ADAPTIVE_MAX_THINK_MS, "mode": "strategy",
+            "model": model, "plan": True, "profile": profile,
+            "prompt": "rules", "strategy": strategy, "type": "llm",
+            "think": ADAPTIVE_THINK, "max_tokens": 384}
+
+
+def godot_controllers(profile_name: str, state: dict) -> dict[str, dict]:
+    """Field controllers as the game builds them; adaptive seat direct."""
     env = dict(os.environ)
     env["GODOT"] = str(GODOT)
     p = subprocess.run(
@@ -272,7 +293,7 @@ def godot_controllers(profile_name: str) -> dict[str, dict]:
     loaded = json.loads(p.stdout)
     by_name = {pr["name"]: pr["controller"] for pr in loaded["profiles"]}
     controllers: dict[str, dict] = {}
-    for seat in [profile_name] + FIELD:
+    for seat in FIELD:
         if seat.startswith("scripted:"):
             controllers[seat] = scripted_controller(seat)
         elif seat in by_name:
@@ -280,6 +301,13 @@ def godot_controllers(profile_name: str) -> dict[str, dict]:
         else:
             raise SystemExit(f"game did not load profile {seat!r}; "
                              f"errors: {loaded.get('errors')}")
+    controllers[profile_name] = e2_llm_controller(
+        state["model"], profile_name, state["prompt"].strip())
+    if profile_name not in by_name:
+        log(f"note: game profile loader did not load {profile_name!r} "
+            f"(expected past the 600-char profile cap); adaptive seat "
+            f"built directly with E2 serving, strategy "
+            f"{len(state['prompt'].strip())} chars")
     return controllers
 
 
@@ -586,7 +614,7 @@ def real_run(state: dict, state_path: Path, batch_id: str, seeds: int,
 
     # 4. Controllers as the game builds them; cross-check the adaptive
     #    seat against the dry-run template build.
-    controllers = godot_controllers(user_id)
+    controllers = godot_controllers(user_id, state)
     dry, problems = dry_controllers(state)
     if problems:
         log(f"WARNING template drift (game controllers win): {problems}")
