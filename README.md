@@ -34,8 +34,12 @@ pm_ar/
 ├── eval/          # identifiability, edit-distance utility, drift bench
 └── neon_brass/    # game adapter: trace loader, phase parcels, opponent
                    # archetypes, prompt-level strategy bases, adaptive bot
-experiments/       # e1 (offline), e2_series (live A/B), e3_drift (adversarial)
-tests/             # 28 deterministic tests, mock backends only
+experiments/       # e1_offline, e2_series (live A/B), e3_drift,
+                   # playtest_drill, make_synthetic_corpus,
+                   # pmar_dashboard, e2_standings, league_bracket
+tests/             # 55 deterministic tests, mock backends only
+dashboard/         # pmar.html adaptation panel (renders pmar.json)
+PLAYTEST-PMAR.md   # cold-user playtest protocol (zero-shot run)
 ```
 
 The core package is game-agnostic and runs its whole test suite against a
@@ -60,6 +64,13 @@ adapter maps game traces onto the same contracts.
 ## Experiments
 
 ### E1 — Offline trace analysis (32 matches, 64 player-samples, leave-one-match-out)
+
+Frozen corpus: batches `league-20261219-a` + `playtest-20261219`
+only. The traces are not in this repo (`data/` is gitignored; the
+corpus lives with the league batches on the Thor) — see "Running
+it" for the exact reproduction command and the synthetic smoke
+path. Later batches under the same root change every number, so
+reproduction must pass `--batches`.
 
 **E1a Opponent identification.** Predict a player's archetype from their
 first N ticks:
@@ -97,7 +108,7 @@ improves F1 by ~0.08 but does not transform it.)
 
 | Assertion | Result |
 |---|---|
-| StatePacket isolation: one short noisy match moves no trait, no hypothesis weight, no mixture weight | **Pass** (noisy-session α = 0.10, gate held) |
+| StatePacket isolation: one short noisy match moves no trait, no hypothesis weight, no mixture weight | **Pass** (noisy-session α = 0.36, sub-gate and non-degraded, gate held) |
 | Stale-preference reversal: build-rejection trait rises 0.50 → 0.75 when present, decays to 0.50 when gone; new slow-thinking weakness picked up at 0.75 | **Pass** |
 | Quarantine: held-out regression fires quarantine; store then refuses trait movement (τ stays 0) | **Pass** |
 | Rollback restores the prior profile exactly | **Pass** (byte-identical trait vector) |
@@ -118,8 +129,11 @@ the fine-tuned Gemma specialist × seeds 1–3 × both faction orders, v2 @
 12,000 ticks, arms interleaved, every match replay-verified. Pre-registered
 questions: (H1) adaptive late-series margin > static; (H2) adaptive
 rejection rate declines across the series; (H3) adaptive W-D-L ≥ static.
-Results land in `experiments/e2_results.json` and are summarised here when
-the series completes.
+Results land in the Thor batch dir
+(`~/neon-brass-thor/system/results/batches/pmar-ab-20261219/`,
+`e2_results.json` + `pmar_state.json`) and are summarised here when
+the series completes; `experiments/e2_standings.py` then emits the
+league-format standings for the public plane.
 
 ## Design decisions and dead ends
 
@@ -147,16 +161,50 @@ the series completes.
 
 ## Running it
 
+Requires Python ≥ 3.10. From a fresh clone:
+
 ```bash
-python3 -m venv .venv && .venv/bin/pip install pytest numpy
-.venv/bin/python -m pytest tests/ -q          # 28 tests
-.venv/bin/python experiments/e3_drift.py      # drift bench
-.venv/bin/python -m pm_ar.neon_brass.e1 data/traces   # E1 (needs trace corpus)
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/python -m pytest tests/ -q          # 55 tests
+.venv/bin/python experiments/e3_drift.py      # drift bench (5 cells)
+.venv/bin/python experiments/playtest_drill.py  # kill/rollback/adversarial drill (36 checks, off-box)
+```
+
+E1 needs a trace corpus. The headline corpus is not in this repo
+(`data/` is gitignored; the traces live with the league batches on
+the Thor under `neon-brass-thor/system/results/batches/`). With
+that corpus staged at `data/traces`, reproduce the headline numbers
+exactly (frozen batches only — later batches change every number):
+
+```bash
+.venv/bin/python experiments/e1_offline.py data/traces \
+  --batches league-20261219-a,playtest-20261219
+# -> experiments/e1_results.json (32 matches; 96.9% @2000 ticks, 98.4% identifiability)
+```
+
+Without the real corpus, run the pipeline smoke path instead
+(synthetic numbers, written to `e1_results_synthetic.json`, never
+over the headline file):
+
+```bash
+.venv/bin/python experiments/make_synthetic_corpus.py
+.venv/bin/python experiments/e1_offline.py data/traces-synthetic
+```
+
+Dashboard panel, off-box fixture render:
+
+```bash
+.venv/bin/python experiments/playtest_drill.py --emit-dashboard-fixture /tmp/pmar-fixture/system
+.venv/bin/python experiments/pmar_dashboard.py --system-dir /tmp/pmar-fixture/system
+cp dashboard/pmar.html /tmp/pmar-fixture/system/dashboard/
+python3 -m http.server 8765 --directory /tmp/pmar-fixture/system/dashboard
+# open http://127.0.0.1:8765/pmar.html
 ```
 
 E2 runs on the Thor fleet box (`experiments/e2_series.py`); it waits for
 the league lane to clear, checks portal courtesy before each match, and
-verifies every replay before counting it.
+verifies every replay before counting it. The cold-user playtest
+protocol is [PLAYTEST-PMAR.md](PLAYTEST-PMAR.md).
 
 ## Provenance
 
