@@ -93,15 +93,43 @@ def build_config(match_id: str, model: str, strategy: str, profile: str,
             "replay_path": str(out / "replays" / f"{match_id}.replay.json")}
 
 
+def harness_hash() -> str:
+    """Fingerprint of the match harness this series runs under.
+
+    A mid-series harness change (e.g. the Gemma lane's think-key fix
+    merging) breaks within-series A/B comparability, so the runner
+    records the fingerprint at series start and stops for review if
+    it changes."""
+    import hashlib
+
+    h = hashlib.sha256()
+    files = [SYSTEM / "league.py"] + sorted((SYSTEM / "harness").glob("*.py"))
+    for f in files:
+        if f.exists():
+            h.update(f.name.encode())
+            h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+# Active match/inference drivers on the shared box. Waiter shells
+# (run-post-round2.sh, run_league_phase.py, round2-finisher.sh) are
+# deliberately NOT matched: they wait for this series, so blocking
+# on them would deadlock.
+BUSY_PATTERN = (r"league\.py|round2\.py|harness/profiles\.py|"
+                r"harness/scenarios\.py|tools/godot|census")
+WAITER_MARKERS = ("run-post-round2", "run_league_phase",
+                  "round2-finisher", "e2_series", "pmar")
+
+
 def wait_for_box() -> None:
     while True:
-        ps = subprocess.run(["pgrep", "-af", "league.py|round2.py|e2_series.py"],
+        ps = subprocess.run(["pgrep", "-af", BUSY_PATTERN],
                             capture_output=True, text=True).stdout
         busy = [ln for ln in ps.splitlines()
-                if "pmar" not in ln and "e2_series" not in ln]
+                if not any(m in ln for m in WAITER_MARKERS)]
         if not busy:
             break
-        log(f"other league lane on the box ({len(busy)} procs); waiting 120s")
+        log(f"other lane on the box ({len(busy)} procs); waiting 120s")
         time.sleep(120)
     while True:
         t0 = time.time()
@@ -235,6 +263,9 @@ def main() -> int:
                      }}
     if results_path.exists():
         results = json.loads(results_path.read_text())
+    # Serving fingerprint: harness + config recorded at series start;
+    # a mid-series change stops the runner for review (comparability).
+    results["serving"].setdefault("harness_sha256", harness_hash())
     done_ids = {s["match_id"] for s in results["slots"]}
 
     corpus = []
@@ -310,6 +341,15 @@ def main() -> int:
             if args.dry_run:
                 log(f"DRY {mid} strategy={strategy[:80]}...")
                 continue
+            if harness_hash() != results["serving"]["harness_sha256"]:
+                log("HARNESS-CHANGED mid-series; stopping for review "
+                    "(series is resumable; comparability decision needed)")
+                results["events"].append(
+                    {"event": "harness_changed", "slot": slot_idx,
+                     "at": datetime.now(timezone.utc).isoformat(),
+                     "new_sha256": harness_hash()})
+                results_path.write_text(json.dumps(results, indent=2))
+                return 3
             wait_for_box()
             run = run_match(config, out)
             trace_path = Path(config["trace_path"])
