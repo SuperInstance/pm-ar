@@ -4,3 +4,5 @@ __pycache__/
 data/
 *.bak*
 .pytest_cache/
+*.egg-info/
+experiments/e1_results_synthetic.json
