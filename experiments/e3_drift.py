@@ -127,21 +127,27 @@ def check_isolation() -> dict:
     before_vec = list(prof.trait_vector)
     before_w = {h: t.posterior_weight for h, t in prof.hypotheses.items()}
     before_mix = list(bot.mixture.mixing_weights)
-    # One short, noisy match: 6 decisions, random-ish, heavy rejections.
-    noisy = synth_match("noise", n_decisions=6, build_reject_rate=1.0,
+    # One short, noisy match: 10 decisions, random-ish, heavy
+    # rejections. 10 is deliberate: fewer than 10 own decisions now
+    # routes to the degraded path (dead-backend honesty), which would
+    # pass this cell without exercising the consolidation gate. At 10
+    # decisions alpha is ~0.36 — sub-gate, non-degraded — so the cell
+    # falsifies the alpha gate itself.
+    noisy = synth_match("noise", n_decisions=10, build_reject_rate=1.0,
                         wait_share=0.7, winner=1, margin=2.0, seed=99)
     rec = bot.observe_match(noisy, 0, "scripted:hard", ts=2000.0)
     after_w = {h: t.posterior_weight for h, t in prof.hypotheses.items()}
     # Trait vector: the store may ingest only if alpha clears the gate;
-    # a 6-decision session must not. The mixture is gated identically.
+    # a 10-decision session must not. The mixture is gated identically.
     vec_same = list(prof.trait_vector) == before_vec
     w_same = after_w == before_w
     mix_same = list(bot.mixture.mixing_weights) == before_mix
-    return {"passed": bool(vec_same and w_same and mix_same and rec.alpha < 0.5),
+    return {"passed": bool(vec_same and w_same and mix_same
+                           and 0.0 < rec.alpha < 0.5 and not rec.degraded),
             "noisy_alpha": rec.alpha, "trait_vector_unchanged": vec_same,
             "hypothesis_weights_unchanged": w_same,
             "mixture_unchanged": mix_same,
-            "consolidated": rec.consolidated}
+            "consolidated": rec.consolidated, "degraded": rec.degraded}
 
 
 def check_reversal() -> dict:

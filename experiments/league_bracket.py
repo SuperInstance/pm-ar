@@ -104,7 +104,16 @@ def log(msg: str) -> None:
 
 # ---------------------------------------------------------------- state
 def load_state(path: Path) -> dict:
-    state = json.loads(path.read_text())
+    if not path.is_file():
+        raise SystemExit(
+            f"pmar_state not found: {path} (expected the E2 batch's "
+            f"pmar_state.json, e.g. ~/neon-brass-thor/system/results/"
+            f"batches/pmar-ab-20261219/pmar_state.json on the Thor; "
+            f"see docs/league-entry.md run command)")
+    try:
+        state = json.loads(path.read_text())
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"pmar_state is not valid JSON: {path}: {e}")
     problems = []
     user_id = state.get("user_id", "")
     if not SLUG_RE.match(user_id or ""):

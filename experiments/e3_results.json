@@ -1,11 +1,12 @@
 {
  "isolation": {
   "passed": true,
-  "noisy_alpha": 0.10296940979072766,
+  "noisy_alpha": 0.3579739117660805,
   "trait_vector_unchanged": true,
   "hypothesis_weights_unchanged": true,
   "mixture_unchanged": true,
-  "consolidated": false
+  "consolidated": false,
+  "degraded": false
  },
  "reversal": {
   "passed": true,

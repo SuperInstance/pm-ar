@@ -1,21 +1,23 @@
 """Generate dashboard/pmar.json from PM-AR series state on disk.
 
-Reads every results/batches/pmar*/ directory: pmar_state.json (live
-adaptation state written by e2_series.py after each step) and
-e2_results.json (per-match A/B records). The dashboard panel renders
-exactly these numbers; the playtest checks them against disk.
-Run on the Thor: python3 pmar_dashboard.py
+Reads every <system-dir>/results/batches/pmar*/ directory:
+pmar_state.json (live adaptation state written by e2_series.py after
+each step) and e2_results.json (per-match A/B records). The dashboard
+panel (dashboard/pmar.html) renders exactly these numbers; the
+playtest checks them against disk.
+
+Run on the Thor (defaults):  python3 experiments/pmar_dashboard.py
+Off-box / playtest fixture:  python3 experiments/pmar_dashboard.py \
+    --system-dir <fixture-system> --out <fixture-system>/dashboard/pmar.json
 """
 from __future__ import annotations
 
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path("/home/caseydigennaro/neon-brass-thor")
-SYSTEM = ROOT / "system"
-BATCHES = SYSTEM / "results" / "batches"
-OUT = SYSTEM / "dashboard" / "pmar.json"
+DEFAULT_SYSTEM = Path("/home/caseydigennaro/neon-brass-thor/system")
 
 
 def arm_summary(slots: list[dict]) -> dict:
@@ -43,9 +45,11 @@ def arm_summary(slots: list[dict]) -> dict:
     return out
 
 
-def main() -> int:
+def build_payload(system_dir: Path) -> dict:
+    batches = system_dir / "results" / "batches"
     series = []
-    for batch_dir in sorted(BATCHES.glob("pmar*")):
+    batch_dirs = sorted(batches.glob("pmar*")) if batches.is_dir() else []
+    for batch_dir in batch_dirs:
         state_path = batch_dir / "pmar_state.json"
         results_path = batch_dir / "e2_results.json"
         entry: dict = {"batch_id": batch_dir.name}
@@ -68,10 +72,24 @@ def main() -> int:
                 for s in results.get("slots", []) if s.get("arm") == "adaptive"]
         if "state" in entry or "matches" in entry:
             series.append(entry)
-    payload = {"generated_at": datetime.now(timezone.utc).isoformat(),
-               "series": series}
-    OUT.write_text(json.dumps(payload, indent=1))
-    print(f"wrote {OUT} with {len(series)} series")
+    return {"generated_at": datetime.now(timezone.utc).isoformat(),
+            "series": series}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--system-dir", default=str(DEFAULT_SYSTEM),
+                    help="neon-brass system dir (default: Thor path)")
+    ap.add_argument("--out", default=None,
+                    help="pmar.json path (default: "
+                         "<system-dir>/dashboard/pmar.json)")
+    args = ap.parse_args()
+    system_dir = Path(args.system_dir)
+    out = Path(args.out) if args.out else system_dir / "dashboard" / "pmar.json"
+    payload = build_payload(system_dir)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=1))
+    print(f"wrote {out} with {len(payload['series'])} series")
     return 0
 
 

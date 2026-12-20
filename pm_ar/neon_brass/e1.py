@@ -31,11 +31,37 @@ from .trace_loader import MatchTrace, decision_features, decision_traces, load_b
 from .parcels import parcel_of
 
 
-def load_corpus(data_root: str | Path) -> list[MatchTrace]:
+def load_corpus(data_root: str | Path,
+                batches: Optional[Sequence[str]] = None) -> list[MatchTrace]:
+    """Load every match under <root>/<batch>/*.jsonl.
+
+    ``batches`` restricts to the named batch directories — required to
+    reproduce frozen results (E1's headline corpus is exactly
+    league-20261219-a + playtest-20261219; later batches added to the
+    same root change every number).
+    """
+    root = Path(data_root)
+    if not root.is_dir():
+        raise FileNotFoundError(
+            f"E1 trace corpus not found: {root} (expected "
+            f"<root>/<batch>/*.jsonl). The real corpus "
+            f"(league-20261219-a + playtest-20261219) is not in this "
+            f"repo — data/ is gitignored; it lives with the league "
+            f"batches on the Thor (neon-brass-thor system/results/"
+            f"batches/). For an off-box pipeline smoke run: "
+            f"python3 experiments/make_synthetic_corpus.py && "
+            f"python3 experiments/e1_offline.py data/traces-synthetic "
+            f"(synthetic numbers, labelled as such).")
     matches: list[MatchTrace] = []
-    for batch in sorted(Path(data_root).iterdir()):
-        if batch.is_dir():
+    for batch in sorted(root.iterdir()):
+        if batch.is_dir() and (batches is None or batch.name in batches):
             matches.extend(load_batch(batch))
+    if not matches:
+        raise FileNotFoundError(
+            f"E1 trace corpus at {root} contains no .jsonl matches "
+            f"(expected <root>/<batch>/*.jsonl"
+            + (f"; batches filter={list(batches)}" if batches else "")
+            + ")")
     return matches
 
 
@@ -222,4 +248,9 @@ def run_e1(data_root: str | Path) -> dict:
 if __name__ == "__main__":
     import sys
     root = sys.argv[1] if len(sys.argv) > 1 else "data/traces"
-    print(json.dumps(run_e1(root), indent=1, default=str))
+    try:
+        result = run_e1(root)
+    except FileNotFoundError as e:
+        print(f"error: {e}", file=sys.stderr)
+        raise SystemExit(2)
+    print(json.dumps(result, indent=1, default=str))
