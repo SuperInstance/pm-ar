@@ -9,6 +9,14 @@ and emits:
      from the replay files themselves (authoritative), W-D-L table over
      verified-ok matches only (the exporter's cross-check basis).
 
+NOTE (2026-12-20): for plane emission use experiments/e2_standings.py
+— it re-verifies replays under Godot, cross-checks slot/trace/replay
+hashes and seats, derives the season from the batch configs, registers
+the static profile, and caches verifications for resumable re-runs.
+This script's --standings mode trusts the runner's recorded verified
+flags and hardcodes parts of the table; it is kept for the analysis
+report, not as the plane path.
+
 Usage (on Thor):
   python3 e2_analyze.py --batch pmar-ab-20261219 --subject qwen \
       --md-out experiments/e2_qwen_results.md --standings

@@ -163,9 +163,16 @@ checklist at the end.
   statically. Cross-match adaptation *during* league play is series
   mode's question (E2), not the bracket's.
 - **E2's own plane presence** is separate: `e2_series.py` emits no
-  league-format standings, so E2 matches reach the plane only when a
-  `pmar-ab-20261219-standings.json` is produced. The bracket path is
-  complete standalone; E2 standings emission is E2-lane follow-up.
+  league-format standings. That gap is closed by
+  `experiments/e2_standings.py` (2026-12-20): it re-verifies every
+  finished E2 replay under Godot, emits
+  `pmar-ab-20261219-standings.json` in league format (adaptive and
+  static as two plane bots, `neon:pmar-qwen-adaptive` /
+  `neon:pmar-qwen-static`), registers the static profile, and
+  derives the season from the batch's own configs (v2 @12,000 ->
+  neon-v2; the batch was already registered). Run at E2 completion:
+  `python3 experiments/e2_standings.py --batch pmar-ab-20261219`.
+  The bracket path remains complete standalone.
 - **Trait freshness:** the exporter stamps the *current* trait
   payload on every export, so a later state (e.g. the llama series
   reusing the qwen user_id — it won't; subjects have distinct
