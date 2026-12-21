@@ -1,0 +1,562 @@
+{
+ "batch": "pmar-ab-20261219",
+ "subject": "qwen",
+ "bases": [
+  "rusher",
+  "turtle",
+  "balanced",
+  "harasser",
+  "sieger"
+ ],
+ "prior_weights": [
+  0.7000000000000001,
+  0.07500000000000001,
+  0.07500000000000001,
+  0.07500000000000001,
+  0.07500000000000001
+ ],
+ "budget_kl": 0.3,
+ "budget_l2": 0.45,
+ "steps": [
+  {
+   "slot": 1,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__hs__s1",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "000000003224131e",
+   "weights_before": [
+    0.7000000000000001,
+    0.07500000000000001,
+    0.07500000000000001,
+    0.07500000000000001,
+    0.07500000000000001
+   ],
+   "weights_after": [
+    0.604559293504529,
+    0.09861266441822601,
+    0.09663256677309176,
+    0.09564251795052464,
+    0.10455295735362878
+   ],
+   "kl_from_prior": 0.02085072554878913,
+   "prompt_distance_from_base": 0.3090909090909091,
+   "alpha": 0.9999366392939253,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.5,
+    "slow_thinking": 0.6,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 5.8159026246956636e-114,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 2,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not.",
+   "l2_from_prior": 0.10692962712998591
+  },
+  {
+   "slot": 2,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__sh__s1",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "00000000ec6790da",
+   "weights_before": [
+    0.604559293504529,
+    0.09861266441822601,
+    0.09663256677309176,
+    0.09564251795052464,
+    0.10455295735362878
+   ],
+   "weights_after": [
+    0.5412851761762654,
+    0.11426710112236588,
+    0.11097426245382366,
+    0.10932784311955257,
+    0.12414561712799252
+   ],
+   "kl_from_prior": 0.05617714185797068,
+   "prompt_distance_from_base": 0.5632183908045977,
+   "alpha": 0.9932614302056187,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.6,
+    "slow_thinking": 0.6666666666666666,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 6.836681153358277e-23,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 3,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.17782052914998783
+  },
+  {
+   "slot": 3,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__hs__s1",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000ad3a3378",
+   "weights_before": [
+    0.5412851761762654,
+    0.11426710112236588,
+    0.11097426245382366,
+    0.10932784311955257,
+    0.12414561712799252
+   ],
+   "weights_after": [
+    0.4969834556278646,
+    0.12661390046157495,
+    0.12232082032355925,
+    0.12017428025455143,
+    0.13390754333244986
+   ],
+   "kl_from_prior": 0.09018548541659643,
+   "prompt_distance_from_base": 0.5529411764705883,
+   "alpha": 0.9999983804032077,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.6,
+    "slow_thinking": 0.7142857142857143,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 1.3684805590660507e-170,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 4,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.22722188781835342
+  },
+  {
+   "slot": 4,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__sh__s1",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000cbc72b67",
+   "weights_before": [
+    0.4969834556278646,
+    0.12661390046157495,
+    0.12232082032355925,
+    0.12017428025455143,
+    0.13390754333244986
+   ],
+   "weights_after": [
+    0.46389294079528015,
+    0.13598074211205166,
+    0.13093208598508904,
+    0.12840775792160775,
+    0.14078647318597143
+   ],
+   "kl_from_prior": 0.12071715662795605,
+   "prompt_distance_from_base": 0.6161616161616161,
+   "alpha": 0.9999938557876467,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.6666666666666666,
+    "slow_thinking": 0.75,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 5,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.26414738540811383
+  },
+  {
+   "slot": 5,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__hs__s2",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "0000000041969c0f",
+   "weights_before": [
+    0.46389294079528015,
+    0.13598074211205166,
+    0.13093208598508904,
+    0.12840775792160775,
+    0.14078647318597143
+   ],
+   "weights_after": [
+    0.43804951733073433,
+    0.1431671750192757,
+    0.1375359684392391,
+    0.1347203651492208,
+    0.14652697406153015
+   ],
+   "kl_from_prior": 0.14766733174130353,
+   "prompt_distance_from_base": 0.62,
+   "alpha": 0.9999802692718586,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.7142857142857143,
+    "slow_thinking": 0.7777777777777778,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 5.8159026246956636e-114,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 6,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.2930156932680542
+  },
+  {
+   "slot": 6,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__sh__s2",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "0000000059cacd2f",
+   "weights_before": [
+    0.43804951733073433,
+    0.1431671750192757,
+    0.1375359684392391,
+    0.1347203651492208,
+    0.14652697406153015
+   ],
+   "weights_after": [
+    0.4170924646131457,
+    0.14865421558900718,
+    0.14257053608503067,
+    0.13952869633304243,
+    0.15215408737977418
+   ],
+   "kl_from_prior": 0.1715721460658878,
+   "prompt_distance_from_base": 0.6545454545454545,
+   "alpha": 0.9993466079974318,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.7142857142857143,
+    "slow_thinking": 0.8,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 6.836681153358277e-23,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 7,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.316455526495213
+  },
+  {
+   "slot": 7,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__hs__s2",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000b7973f39",
+   "weights_before": [
+    0.4170924646131457,
+    0.14865421558900718,
+    0.14257053608503067,
+    0.13952869633304243,
+    0.15215408737977418
+   ],
+   "weights_after": [
+    0.3994149985536638,
+    0.15269469270199051,
+    0.1462637493373202,
+    0.14304827765498507,
+    0.15857828175204036
+   ],
+   "kl_from_prior": 0.19325065242523842,
+   "prompt_distance_from_base": 0.6724137931034483,
+   "alpha": 0.9999980866724646,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.75,
+    "slow_thinking": 0.8181818181818182,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 4.797710842221512e-137,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 8,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. In skirmishes, focus fire on one enemy at a time and pull wounded units back.",
+   "l2_from_prior": 0.3362770102320355
+  },
+  {
+   "slot": 8,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__sh__s2",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000fb164993",
+   "weights_before": [
+    0.3994149985536638,
+    0.15269469270199051,
+    0.1462637493373202,
+    0.14304827765498507,
+    0.15857828175204036
+   ],
+   "weights_after": [
+    0.3846865952323879,
+    0.15606111277204823,
+    0.14934083822258074,
+    0.14598070094784701,
+    0.16393075282513614
+   ],
+   "kl_from_prior": 0.21232736777841899,
+   "prompt_distance_from_base": 0.6724137931034483,
+   "alpha": 0.9999251480759231,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.7777777777777778,
+    "slow_thinking": 0.8333333333333334,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 9,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. In skirmishes, focus fire on one enemy at a time and pull wounded units back.",
+   "l2_from_prior": 0.3527987332215293
+  },
+  {
+   "slot": 9,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__hs__s3",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "000000002cc46cd7",
+   "weights_before": [
+    0.3846865952323879,
+    0.15606111277204823,
+    0.14934083822258074,
+    0.14598070094784701,
+    0.16393075282513614
+   ],
+   "weights_after": [
+    0.3722250714155407,
+    0.15890940005516035,
+    0.15194432589152843,
+    0.1484617888097125,
+    0.1684594138280581
+   ],
+   "kl_from_prior": 0.22919670775249204,
+   "prompt_distance_from_base": 0.6910569105691057,
+   "alpha": 0.999941705335963,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.7777777777777778,
+    "slow_thinking": 0.8461538461538461,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 5.8159026246956636e-114,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 10,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. In skirmishes, focus fire on one enemy at a time and pull wounded units back.",
+   "l2_from_prior": 0.3667818383743573
+  },
+  {
+   "slot": 10,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__sh__s3",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "000000005657f62e",
+   "weights_before": [
+    0.3722250714155407,
+    0.15890940005516035,
+    0.15194432589152843,
+    0.1484617888097125,
+    0.1684594138280581
+   ],
+   "weights_after": [
+    0.36154644387379165,
+    0.16135017691963452,
+    0.15417532713462215,
+    0.15058790224211607,
+    0.17234014982983561
+   ],
+   "kl_from_prior": 0.2441901620970977,
+   "prompt_distance_from_base": 0.7054263565891472,
+   "alpha": 0.9997596305219478,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.7777777777777778,
+    "slow_thinking": 0.8571428571428571,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.5
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 6.836681153358277e-23,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 11,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. In skirmishes, focus fire on one enemy at a time and pull wounded units back.",
+   "l2_from_prior": 0.37876711957304543
+  },
+  {
+   "slot": 11,
+   "outcome": "draw",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__hs__s3",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000dc789644",
+   "weights_before": [
+    0.36154644387379165,
+    0.16135017691963452,
+    0.15417532713462215,
+    0.15058790224211607,
+    0.17234014982983561
+   ],
+   "weights_after": [
+    0.35293770755321774,
+    0.1640272548141458,
+    0.15664177934468612,
+    0.15294904160995637,
+    0.17344421667799412
+   ],
+   "kl_from_prior": 0.25643746340375784,
+   "prompt_distance_from_base": 0.7076923076923076,
+   "alpha": 0.9999999956365377,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.7777777777777778,
+    "slow_thinking": 0.8666666666666667,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+   },
+   "opponent_posterior": {
+    "turtle": 6.529191022361422e-15,
+    "balanced": 0.9999999999999887,
+    "scripted": 0.0,
+    "rusher": 4.8685142767186675e-15
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 12,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.3883436415830439
+  },
+  {
+   "slot": 12,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__sh__s3",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "0000000003d0f045",
+   "weights_before": [
+    0.35293770755321774,
+    0.1640272548141458,
+    0.15664177934468612,
+    0.15294904160995637,
+    0.17344421667799412
+   ],
+   "weights_after": [
+    0.3447986893198676,
+    0.16584320388080195,
+    0.1583004376515378,
+    0.15452905453690588,
+    0.17652861461088676
+   ],
+   "kl_from_prior": 0.2685141333537833,
+   "prompt_distance_from_base": 0.7076923076923076,
+   "alpha": 0.9999582300394659,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.8,
+    "slow_thinking": 0.875,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 13,
+   "prompt_next": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.39748251761994613
+  }
+ ]
+}

@@ -1,0 +1,562 @@
+{
+ "batch": "pmar-ab-llama-20261220",
+ "subject": "llama",
+ "bases": [
+  "rusher",
+  "turtle",
+  "balanced",
+  "harasser",
+  "sieger"
+ ],
+ "prior_weights": [
+  0.075,
+  0.55,
+  0.25,
+  0.05,
+  0.075
+ ],
+ "budget_kl": 0.3,
+ "budget_l2": 0.45,
+ "steps": [
+  {
+   "slot": 1,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__hs__s1",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "0000000043b033a1",
+   "weights_before": [
+    0.075,
+    0.55,
+    0.25,
+    0.05,
+    0.075
+   ],
+   "weights_after": [
+    0.10455445541598649,
+    0.4786138614575335,
+    0.2366336633797046,
+    0.07564356433078895,
+    0.10455445541598649
+   ],
+   "kl_from_prior": 0.02124593506230426,
+   "prompt_distance_from_base": 0.24242424242424243,
+   "alpha": 0.9999999987498471,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.5,
+    "slow_thinking": 0.4,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 5.8049478669783744e-114,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 2,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not.",
+   "l2_from_prior": 0.08763083813424163
+  },
+  {
+   "slot": 2,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__sh__s1",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "0000000046f638a8",
+   "weights_before": [
+    0.10455445541598649,
+    0.4786138614575335,
+    0.2366336633797046,
+    0.07564356433078895,
+    0.10455445541598649
+   ],
+   "weights_after": [
+    0.12419139127634833,
+    0.4311826026457383,
+    0.22775263711119928,
+    0.09268197769036589,
+    0.12419139127634833
+   ],
+   "kl_from_prior": 0.0562962939722061,
+   "prompt_distance_from_base": 0.4444444444444444,
+   "alpha": 0.9959808976122417,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.4,
+    "slow_thinking": 0.4,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6666666666666666
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 6.836681153358277e-23,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 3,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.14585560064842554
+  },
+  {
+   "slot": 3,
+   "outcome": "draw",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__hs__s1",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "000000005d4adaad",
+   "weights_before": [
+    0.12419139127634833,
+    0.4311826026457383,
+    0.22775263711119928,
+    0.09268197769036589,
+    0.12419139127634833
+   ],
+   "weights_after": [
+    0.1382824654819127,
+    0.3971468756701539,
+    0.221379789480542,
+    0.10490840388547869,
+    0.1382824654819127
+   ],
+   "kl_from_prior": 0.09071774186114119,
+   "prompt_distance_from_base": 0.4252873563218391,
+   "alpha": 0.9999999999996995,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.4,
+    "slow_thinking": 0.3333333333333333,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.7142857142857143
+   },
+   "opponent_posterior": {
+    "turtle": 1.805776007948154e-292,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 4,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.1876365309841431
+  },
+  {
+   "slot": 4,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__sh__s1",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000715d75a1",
+   "weights_before": [
+    0.1382824654819127,
+    0.3971468756701539,
+    0.221379789480542,
+    0.10490840388547869,
+    0.1382824654819127
+   ],
+   "weights_after": [
+    0.148848352623444,
+    0.371625922139018,
+    0.2166012475572364,
+    0.1140761250568576,
+    0.148848352623444
+   ],
+   "kl_from_prior": 0.12139816084344836,
+   "prompt_distance_from_base": 0.4252873563218391,
+   "alpha": 0.9999299278408315,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.4,
+    "slow_thinking": 0.2857142857142857,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.75
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 5,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.21896505769228067
+  },
+  {
+   "slot": 5,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__hs__s2",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "000000002abf2d9e",
+   "weights_before": [
+    0.148848352623444,
+    0.371625922139018,
+    0.2166012475572364,
+    0.1140761250568576,
+    0.148848352623444
+   ],
+   "weights_after": [
+    0.15706585564300496,
+    0.35177728000466807,
+    0.21288478890517362,
+    0.12120621980414834,
+    0.15706585564300496
+   ],
+   "kl_from_prior": 0.14809449151883217,
+   "prompt_distance_from_base": 0.537037037037037,
+   "alpha": 0.9999999963064089,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.4,
+    "slow_thinking": 0.25,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.7777777777777778
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 5.8049478669783744e-114,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 6,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.2433304762675548
+  },
+  {
+   "slot": 6,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__sh__s2",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "000000006293b34d",
+   "weights_before": [
+    0.15706585564300496,
+    0.35177728000466807,
+    0.21288478890517362,
+    0.12120621980414834,
+    0.15706585564300496
+   ],
+   "weights_after": [
+    0.16352653770770764,
+    0.3361720814497245,
+    0.209962872393499,
+    0.12681197074136108,
+    0.16352653770770764
+   ],
+   "kl_from_prior": 0.17081462010801934,
+   "prompt_distance_from_base": 0.537037037037037,
+   "alpha": 0.9809940793142281,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.3333333333333333,
+    "slow_thinking": 0.2222222222222222,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.8
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 6.836681153358277e-23,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 7,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.2624868090870903
+  },
+  {
+   "slot": 7,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__hs__s2",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "000000008764630a",
+   "weights_before": [
+    0.16352653770770764,
+    0.3361720814497245,
+    0.209962872393499,
+    0.12681197074136108,
+    0.16352653770770764
+   ],
+   "weights_after": [
+    0.16892384588754344,
+    0.3231353672197025,
+    0.20752187874432712,
+    0.1314950622608836,
+    0.16892384588754344
+   ],
+   "kl_from_prior": 0.19096329248078692,
+   "prompt_distance_from_base": 0.5238095238095238,
+   "alpha": 0.9999999830093499,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.2857142857142857,
+    "slow_thinking": 0.2,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.8181818181818182
+   },
+   "opponent_posterior": {
+    "turtle": 2.8026339812996667e-79,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 8,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.2784901707735306
+  },
+  {
+   "slot": 8,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__sh__s2",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000511d59a6",
+   "weights_before": [
+    0.16892384588754344,
+    0.3231353672197025,
+    0.20752187874432712,
+    0.1314950622608836,
+    0.16892384588754344
+   ],
+   "weights_after": [
+    0.17569311666312168,
+    0.3170290945504929,
+    0.21106849375049347,
+    0.12051617837277025,
+    0.17569311666312168
+   ],
+   "kl_from_prior": 0.19475474510173144,
+   "prompt_distance_from_base": 0.5238095238095238,
+   "alpha": 0.9999832867809629,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.375,
+    "slow_thinking": 0.18181818181818182,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.8333333333333334
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 9,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.28467849209904317
+  },
+  {
+   "slot": 9,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__hs__s3",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "000000002e83e022",
+   "weights_before": [
+    0.17569311666312168,
+    0.3170290945504929,
+    0.21106849375049347,
+    0.12051617837277025,
+    0.17569311666312168
+   ],
+   "weights_after": [
+    0.1793210092151524,
+    0.30747682588503755,
+    0.2089185224504487,
+    0.12496263323420895,
+    0.1793210092151524
+   ],
+   "kl_from_prior": 0.21078137937332467,
+   "prompt_distance_from_base": 0.537037037037037,
+   "alpha": 0.9999906878316095,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.4444444444444444,
+    "slow_thinking": 0.16666666666666666,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.8461538461538461
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 5.8049478669783744e-114,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 10,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.29646301639360184
+  },
+  {
+   "slot": 10,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_scripted-hard__sh__s3",
+   "opponent": "scripted:hard",
+   "verified": true,
+   "final_hash_hex": "0000000048bef34e",
+   "weights_before": [
+    0.1793210092151524,
+    0.30747682588503755,
+    0.2089185224504487,
+    0.12496263323420895,
+    0.1793210092151524
+   ],
+   "weights_after": [
+    0.18242876825955512,
+    0.29929407269875125,
+    0.2070767940483271,
+    0.1287715967338114,
+    0.18242876825955512
+   ],
+   "kl_from_prior": 0.22500642686776826,
+   "prompt_distance_from_base": 0.537037037037037,
+   "alpha": 0.9996406774919995,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.4,
+    "slow_thinking": 0.16666666666666666,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.8571428571428571
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 6.836681153358277e-23,
+    "scripted": 1.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 11,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent is a scripted bot with fixed habits: it will not adapt, so punish its routine \u2014 attack where its army is not. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.3065659937838399
+  },
+  {
+   "slot": 11,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__hs__s3",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "000000004e13dd07",
+   "weights_before": [
+    0.18242876825955512,
+    0.29929407269875125,
+    0.2070767940483271,
+    0.1287715967338114,
+    0.18242876825955512
+   ],
+   "weights_after": [
+    0.185122552277447,
+    0.2922013189039317,
+    0.2054803966236721,
+    0.1320731799175021,
+    0.185122552277447
+   ],
+   "kl_from_prior": 0.23770766955996953,
+   "prompt_distance_from_base": 0.5238095238095238,
+   "alpha": 0.9999999999652671,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.4,
+    "slow_thinking": 0.15384615384615385,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.8666666666666667
+   },
+   "opponent_posterior": {
+    "turtle": 2.622254549614974e-96,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 12,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.3153285825319783
+  },
+  {
+   "slot": 12,
+   "outcome": "loss",
+   "match_id": "pmar-adaptive_vs_gemma-sft-balanced__sh__s3",
+   "opponent": "gemma-sft-balanced",
+   "verified": true,
+   "final_hash_hex": "00000000b0a85f01",
+   "weights_before": [
+    0.185122552277447,
+    0.2922013189039317,
+    0.2054803966236721,
+    0.1320731799175021,
+    0.185122552277447
+   ],
+   "weights_after": [
+    0.1874789557758,
+    0.2859968905815197,
+    0.20408393853674553,
+    0.13496125933013464,
+    0.1874789557758
+   ],
+   "kl_from_prior": 0.24910144153296815,
+   "prompt_distance_from_base": 0.5238095238095238,
+   "alpha": 0.9999263762485434,
+   "consolidated": true,
+   "guard_violations": [],
+   "gate_veto": false,
+   "traits": {
+    "build_rejections": 0.36363636363636365,
+    "slow_thinking": 0.14285714285714285,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.875
+   },
+   "opponent_posterior": {
+    "turtle": 0.0,
+    "balanced": 1.0,
+    "scripted": 0.0,
+    "rusher": 0.0
+   },
+   "degraded": false,
+   "failure_reason": "",
+   "ledger_version": 13,
+   "prompt_next": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, keep pressure on: replace losses immediately and never let your army sit idle at home. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. In the opening, workers come first: keep every worker gathering until you have at least 8 on brass. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+   "l2_from_prior": 0.32299748149902746
+  }
+ ]
+}
