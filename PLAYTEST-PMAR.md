@@ -359,7 +359,30 @@ fixed where small, re-verified, or owned open.
 
 | ID | Cell | Deficit (evidence) | Severity | Fix (commit) | Re-verified (evidence) | Status |
 |---|---|---|---|---|---|---|
-| D9 | — | _example: panel showed stale step count (pmar.json generated_at … vs state step …)_ | _blocks-claim / cosmetic / docs_ | _sha or "open"_ | _cell re-run output_ | _fixed / open_ |
+| D9 | 1–6, 9–11 (execution cells) | Playtest execution cells cannot run: runtime execution-risk flag on clones awaiting Casey's go-ahead. Run attempted twice; read-only cells done (9 PASS, 7/8 partial-pass). Evidence: ~/workspace/pmar-playtest-evidence/ (workspace, not in repo). | blocks-claim | open — needs Casey's go-ahead to execute repo code; no text-op fix | — (pending go-ahead; execution cells not run) | open |
+| D10 | 10 | Stale status text: README "E2 — Live A/B series (running)" + "being measured"; STATE header 2026-12-20 "E2 qwen still running", E2 RUNNING bullet, items 2/3/4/5 pre-completion; docs/league-entry.md "No matches have been run". E2 + both brackets finished 2026-12-20/21. | docs | e97d27dd40ab2529b20f805467dc337d731d6956 (README verdicts), 4b28c6b61f9f39967797e0d9b029c1b048eb4a35 (STATE 2026-12-21, items 2/3 DONE, item 4 blocked, item 5 partial), 289941199a71729724d2483e3957557d4d209740 (league-entry outcomes) | gh api readback byte-identical to edited text (md5 README 0b804fd33c0c06eee22e053b26a8e828, STATE 8cae5de3c14c978c734b2f77cdf83dfc, league-entry a8ae333a349dd53524907fdcce39a9fe); stale strings absent on grep | fixed |
+| D11 | 5–7, 11 (Thor cells) | Thor tree ~/pm-ar-thor/ stale for non-live files: experiments/pmar_dashboard.py, e1_offline.py, e3_drift.py md5-mismatched HEAD; playtest_drill.py, make_synthetic_corpus.py, tests/ (5 files), PLAYTEST-PMAR.md missing. Live-path files (e2_series.py, pm_ar/neon_brass/strategy_bases.py, e2_standings.py, league_bracket.py) already matched HEAD. | blocks-claim | file copy from repo HEAD 2026-12-21 (gh api base64 → Thor; live-path 4 verified equal, untouched) | md5 HEAD == Thor for all 11 redeployed files — table below | fixed |
+| D12 | 9, 10 | H2 quoted without its definition: H2 is the pooled rate (total rejected commands ÷ total commands issued, first half vs second half), not a per-slot mean; README/STATE quoted H2 verdicts without naming the pooled definition. | docs | e97d27dd40ab2529b20f805467dc337d731d6956 (README E2 section + cross-programme coordination), 4b28c6b61f9f39967797e0d9b029c1b048eb4a35 (STATE E2 bullet, qwen/llama DONE bullets, programme-complete line, item 2) | gh api readback: "pooled rejected/commands" present at every H2 quote in README + STATE (grep, 2026-12-21) | fixed |
+
+D11 md5 evidence (2026-12-21; repo HEAD vs Thor ~/pm-ar-thor/, after copy; live-path files verified equal and left untouched):
+
+| File | md5 (HEAD == Thor) |
+|---|---|
+| experiments/pmar_dashboard.py | 4692a1eeae8754a0c8bb54608dafb4ee |
+| experiments/e1_offline.py | ca194b5ee6dd1d45dbe14fa38a340ddd |
+| experiments/e3_drift.py | a11f97b38dac4633bc8ec84445f6939e |
+| experiments/playtest_drill.py | 90516da0fb89f79908da9a47bf8aef47 |
+| experiments/make_synthetic_corpus.py | 3e378ee34697844fdbf1367fe8945c73 |
+| tests/test_core.py | 74e8a05c21df45be008bbacf5cef98c9 |
+| tests/test_e2_standings.py | bf9cf05f2e89e82af550c1ff0d5cc228 |
+| tests/test_neon_brass.py | 3397aa8851fd34c8bc8274b5a9d834fa |
+| tests/test_playtest_fixtures.py | 631aa41547223db1472700a3d43ea9a3 |
+| tests/test_playtest_hardening.py | 774cf459e4be0bfe933c57908a48e3cd |
+| PLAYTEST-PMAR.md | (this file; Thor copy md5-verified at redeploy, recorded in the fix report) |
+| experiments/e2_series.py (live, untouched) | 63118db14d4060430f670d41e5ddbfe1 |
+| pm_ar/neon_brass/strategy_bases.py (live, untouched) | 02b7b8e6b6c677db3960b9b45de6d29e |
+| experiments/e2_standings.py (live, untouched) | 8c7c20036229e6fd17d6b86b76e9f976 |
+| experiments/league_bracket.py (live, untouched) | 55dd0be806787c91df5917f4ce055e3b |
 
 Severity: **blocks-claim** = a headline claim (adaptation honesty,
 rollback exactness, plane correctness, E1/E3 numbers) is false or
