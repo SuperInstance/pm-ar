@@ -15,8 +15,9 @@ it a rare thing: an agent environment where adaptation claims can be
 two thousand ticks of behaviour (96.9% leave-one-match-out vs a 34% majority
 baseline), bots are identifiable from anonymised traces at 98.4% (92.2% with
 all latency features removed), and the state–trait machinery holds under
-adversarial streams. Whether cross-match adaptation actually wins more games
-is being measured in a live A/B series (E2, below).
+adversarial streams. Cross-match adaptation was then measured in a live
+A/B series (E2, below): it bought late-series margin for the 9B subject
+and nothing measurable for the 3B subject.
 
 ## Layout
 
@@ -121,19 +122,49 @@ evidence-free turns) and dominant-tool trace grain (a build order riding
 alongside a gather order vanished from per-decision traces, starving the
 same hypothesis of contradictions — evidence now uses per-command traces).
 
-### E2 — Live A/B series (running)
+### E2 — Live A/B series (complete, 2026-12-20/21)
 
-Adaptive qwen3.5:9b (PM-AR mixture over strategy bases, updated between
-matches) vs its static rusher twin. 12 slots: opponents scripted:hard and
-the fine-tuned Gemma specialist × seeds 1–3 × both faction orders, v2 @
-12,000 ticks, arms interleaved, every match replay-verified. Pre-registered
-questions: (H1) adaptive late-series margin > static; (H2) adaptive
-rejection rate declines across the series; (H3) adaptive W-D-L ≥ static.
-Results land in the Thor batch dir
-(`~/neon-brass-thor/system/results/batches/pmar-ab-20261219/`,
-`e2_results.json` + `pmar_state.json`) and are summarised here when
-the series completes; `experiments/e2_standings.py` then emits the
-league-format standings for the public plane.
+Adaptive bot (PM-AR mixture over strategy bases, updated between
+matches) vs its static twin, two subjects. 12 slots each: opponents
+scripted:hard and gemma-sft-balanced × seeds 1–3 × both faction
+orders, v2 @ 12,000 ticks, arms interleaved, every match
+replay-verified (24/24 per subject). Pre-registered questions: (H1)
+adaptive late-series (slots 7–12) mean margin > static; (H2)
+adaptive command-rejection rate declines across the series — H2 is
+the **pooled** rate, total rejected commands ÷ total commands
+issued, first half vs second half; (H3) adaptive W-D-L ≥ static.
+Each subject's frozen adapted prompt then played a 36-match league
+bracket against the neon-v2 field (36/36 replay-verified each);
+`experiments/e2_standings.py` emitted the league-format standings
+for the public plane.
+
+**qwen3.5:9b — H1 PASS / H2 FAIL / H3 PASS.** Late margin −6.42 vs
+−7.42 (adaptive vs static); pooled rejection (rejected/commands)
+0.228 → 0.246, so H2 fails on the pooled definition; W-D-L 0-1-11 vs
+0-0-12, paired margin Δ +0.56. League bracket 4-14-18, plane rating
+**1031** vs the static twin's 969 — unbeaten against all three LLM
+field seats (4-14-0), all 18 losses to the scripted/Gemma tier.
+Full numbers: [experiments/e2_qwen_results.md](experiments/e2_qwen_results.md),
+[experiments/bracket_qwen_results.md](experiments/bracket_qwen_results.md).
+
+**llama3.2:3b — H1 FAIL (by 0.04) / H2 FAIL / H3 PASS.** Late margin
+−6.223 vs −6.183; pooled rejection (rejected/commands) 0.613 →
+0.662; W-D-L 0-1-11 vs 0-0-12 (one tick-cap draw). League bracket
+0-16-20, plane rating **961**. Both arms reject ~60% of commands
+(pooled: adaptive 0.638, static 0.601) — the subject is
+capacity-bound, and adaptation (weights moved, KL 0.249, zero
+vetoes) bought no margin. Full numbers:
+[experiments/e2_llama_results.md](experiments/e2_llama_results.md),
+[experiments/bracket_llama_results.md](experiments/bracket_llama_results.md).
+
+Verdict in one line: PM-AR adaptation measurably helps a subject
+that can execute its orders (qwen H1 PASS, bracket separation from
+its static twin) and does nothing for a subject whose commands
+mostly reject (llama) — and on the pooled rejected/commands
+definition, H2 failed for both subjects: rejection did not decline
+across either series. Series batches on the Thor:
+`pmar-ab-20261219` (qwen), `pmar-ab-llama-20261220` (llama),
+`pmar-bracket-qwen-e2`, `pmar-bracket-llama-e2`.
 
 ## Design decisions and dead ends
 
@@ -201,10 +232,11 @@ python3 -m http.server 8765 --directory /tmp/pmar-fixture/system/dashboard
 # open http://127.0.0.1:8765/pmar.html
 ```
 
-E2 runs on the Thor fleet box (`experiments/e2_series.py`); it waits for
-the league lane to clear, checks portal courtesy before each match, and
-verifies every replay before counting it. The cold-user playtest
-protocol is [PLAYTEST-PMAR.md](PLAYTEST-PMAR.md).
+E2 ran on the Thor fleet box (`experiments/e2_series.py`): it waited
+for the league lane to clear, checked portal courtesy before each
+match, and verified every replay before counting it (24/24 per
+subject). The cold-user playtest protocol is
+[PLAYTEST-PMAR.md](PLAYTEST-PMAR.md).
 
 ## Provenance
 
@@ -231,5 +263,7 @@ MIT licensed.
   neon-brass-thor carries both programmes' LoRA evidence. The Gemma
   lane's failure class 1 (resource-blind ordering, cant_afford
   rejections) is the same target as PM-AR's prompt-level
-  `build_rejections` trait; E2's H2 tests the prompt route while
-  the Gemma lane tests the weight route, on the same metric.
+  `build_rejections` trait; E2's H2 (pooled rejected/commands,
+  first half vs second half) tests the prompt route while the
+  Gemma lane tests the weight route, on the same metric. H2
+  failed for both E2 subjects on that pooled definition.
