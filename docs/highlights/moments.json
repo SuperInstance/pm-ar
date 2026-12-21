@@ -1,0 +1,2846 @@
+[
+ {
+  "key": "qwen-bracket-rusher-win",
+  "batch": "pmar-bracket-qwen-e2",
+  "match_id": "pmar-qwen-adaptive_vs_qwen35-rusher__hs__s2",
+  "start_tick": 11160,
+  "frame_tick": 11240,
+  "replay_sha256": "9d479c79af6955ec069b614c5702abaf32957e492bfcab1d2553b9a0be8cbd1d",
+  "replay_bytes": 32887,
+  "final_hash_hex": "00000000038bd98e",
+  "winner": 0,
+  "end_ticks": 12000,
+  "end_reason": "tick_cap",
+  "returns": [
+   0.6336,
+   -1.639
+  ],
+  "end_stats": {
+   "0": {
+    "faction": "hackers",
+    "brass": 66,
+    "resources_gathered": 2034,
+    "units_built": 22,
+    "units_lost": 8,
+    "kills": 2,
+    "buildings_built": 4,
+    "buildings_lost": 0,
+    "value_destroyed": 110,
+    "value_lost": 352,
+    "brass_spent": 2468,
+    "hq_hp": 2000,
+    "hq_max_hp": 2000,
+    "pop": 18,
+    "mast_income": 0,
+    "techs": []
+   },
+   "1": {
+    "faction": "suits",
+    "brass": 355,
+    "resources_gathered": 1720,
+    "units_built": 3,
+    "units_lost": 2,
+    "kills": 8,
+    "buildings_built": 1,
+    "buildings_lost": 0,
+    "value_destroyed": 352,
+    "value_lost": 110,
+    "brass_spent": 1865,
+    "hq_hp": 1673,
+    "hq_max_hp": 2200,
+    "pop": 12,
+    "mast_income": 0,
+    "techs": []
+   }
+  },
+  "players_summary": [
+   {
+    "controller": "llm",
+    "decisions": 84,
+    "timeouts": 0,
+    "errors": 0,
+    "avg_latency_ms": 7048.71428571429,
+    "avg_cost_ticks": 141.440476190476,
+    "total_cost_ticks": 11881,
+    "commands": 164,
+    "rejected": 55,
+    "dropped": 0,
+    "orders_mode": "strategy",
+    "orders": 0
+   },
+   {
+    "controller": "llm",
+    "decisions": 86,
+    "timeouts": 0,
+    "errors": 0,
+    "avg_latency_ms": 6902.70930232558,
+    "avg_cost_ticks": 138.558139534884,
+    "total_cost_ticks": 11916,
+    "commands": 200,
+    "rejected": 14,
+    "dropped": 0,
+    "orders_mode": "strategy",
+    "orders": 0
+   }
+  ],
+  "obs_at_frame": {
+   "0": {
+    "tick": 11128,
+    "faction": "hackers",
+    "brass": 72,
+    "pop": 22,
+    "pop_cap": 25,
+    "hq": {
+     "x": 10.0,
+     "y": 10.0,
+     "hp": 2000,
+     "max_hp": 2000
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 6.5,
+      "hp": 84,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 10.5,
+      "hp": 74,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 14.5,
+      "hp": 54,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 6.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 2.5,
+      "hp": 212,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 10.5,
+      "hp": 101,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 22.5,
+      "y": 9.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 10.5,
+      "y": 14.5,
+      "hp": 306,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 6.5,
+      "y": 14.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 27.5,
+      "y": 8.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 10.5,
+      "y": 18.5,
+      "hp": 73,
+      "done": false
+     }
+    ],
+    "units": [
+     {
+      "id": 3,
+      "type": "worker",
+      "x": 6.8,
+      "y": 6.8,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 4,
+      "type": "worker",
+      "x": 10.4,
+      "y": 5.1,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 5,
+      "type": "worker",
+      "x": 7.4,
+      "y": 5.3,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 6,
+      "type": "worker",
+      "x": 5.2,
+      "y": 7.4,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 68,
+      "type": "infantry",
+      "x": 59.5,
+      "y": 62.8,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 69,
+      "type": "infantry",
+      "x": 59.5,
+      "y": 60.6,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 70,
+      "type": "infantry",
+      "x": 59.5,
+      "y": 57.7,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 72,
+      "type": "infantry",
+      "x": 59.5,
+      "y": 63.5,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 73,
+      "type": "infantry",
+      "x": 59.6,
+      "y": 62.2,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 74,
+      "type": "infantry",
+      "x": 63.5,
+      "y": 57.8,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 75,
+      "type": "infantry",
+      "x": 58.5,
+      "y": 63.5,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 76,
+      "type": "infantry",
+      "x": 55.7,
+      "y": 59.5,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 77,
+      "type": "infantry",
+      "x": 62.4,
+      "y": 59.5,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 79,
+      "type": "infantry",
+      "x": 51.5,
+      "y": 63.7,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 81,
+      "type": "infantry",
+      "x": 59.5,
+      "y": 55.6,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 82,
+      "type": "infantry",
+      "x": 59.6,
+      "y": 64.5,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 83,
+      "type": "infantry",
+      "x": 59.5,
+      "y": 56.4,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 85,
+      "type": "infantry",
+      "x": 12.5,
+      "y": 9.5,
+      "hp": 50,
+      "state": "idle"
+     }
+    ],
+    "army_count": 14,
+    "army_hp": 700,
+    "worker_count": 4,
+    "visible_enemies": 14,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      10,
+      10
+     ],
+     "enemy_start": [
+      62,
+      62
+     ]
+    }
+   },
+   "1": {
+    "tick": 11176,
+    "faction": "suits",
+    "brass": 345,
+    "pop": 12,
+    "pop_cap": 15,
+    "hq": {
+     "x": 62.0,
+     "y": 62.0,
+     "hp": 2183,
+     "max_hp": 2200
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 65.5,
+      "y": 57.5,
+      "hp": 61,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 61.5,
+      "y": 57.5,
+      "hp": 152,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 57.5,
+      "hp": 286,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 61.5,
+      "hp": 141,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 65.5,
+      "hp": 229,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 53.5,
+      "y": 61.5,
+      "hp": 118,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 53.5,
+      "y": 65.5,
+      "hp": 127,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 49.5,
+      "y": 62.5,
+      "hp": 165,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 53.5,
+      "y": 69.5,
+      "hp": 550,
+      "done": true
+     }
+    ],
+    "units": [
+     {
+      "id": 9,
+      "type": "worker",
+      "x": 45.9,
+      "y": 67.2,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 10,
+      "type": "worker",
+      "x": 50.0,
+      "y": 66.5,
+      "hp": 50,
+      "state": "gathering"
+     }
+    ],
+    "army_count": 0,
+    "army_hp": 0,
+    "worker_count": 2,
+    "visible_enemies": 13,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      62,
+      62
+     ],
+     "enemy_start": [
+      10,
+      10
+     ]
+    }
+   }
+  },
+  "obs_ticks": {
+   "0": 11128,
+   "1": 11176
+  },
+  "hq_hp_after_frame": {
+   "0": [
+    [
+     11243,
+     2000
+    ],
+    [
+     11857,
+     2000
+    ]
+   ],
+   "1": [
+    [
+     11301,
+     2106
+    ],
+    [
+     11864,
+     1748
+    ]
+   ]
+  },
+  "p0_decisions_up_to_frame": [
+   {
+    "tick": 10823,
+    "commands": 1,
+    "rejected": 1,
+    "thinking": "PLAN: My barracks are mostly under construction with no builders assigned. I need to assign workers to finish them first. I'll assign my 4 workers to build the unfinished barracks that are closest to "
+   },
+   {
+    "tick": 10937,
+    "commands": 4,
+    "rejected": 3,
+    "thinking": "PLAN: I have many barracks under construction and a few finished. I need to assign workers to gather brass efficiently while waiting for barracks to complete. I'll also queue infantry at the finished "
+   },
+   {
+    "tick": 11128,
+    "commands": 1,
+    "rejected": 0,
+    "thinking": "PLAN: I have 14 infantry ready and the enemy HQ is visible. I will attack the enemy HQ with my entire infantry force to destroy it and win the game."
+   }
+  ],
+  "p0_rejection_totals": {
+   "commands": 168,
+   "rejected": 57
+  },
+  "title": "The adapted rusher takes the rusher's HQ apart \u2014 qwen bracket vs qwen35-rusher",
+  "player_labels": [
+   "pmar-qwen-adaptive",
+   "qwen35-rusher"
+  ],
+  "beliefs": {
+   "weights_in_force": {
+    "rusher": 0.3447986893198676,
+    "turtle": 0.16584320388080195,
+    "balanced": 0.1583004376515378,
+    "harasser": 0.15452905453690588,
+    "sieger": 0.17652861461088676
+   },
+   "weights_source": "pmar_state.json in pmar-bracket-qwen-e2 (frozen E2 final state, step 12, ledger 13)",
+   "ledger_version": 13,
+   "kl_from_prior": 0.2685141333537833,
+   "l2_from_prior": 0.39748251761994613,
+   "opponent_posterior": {
+    "value": {
+     "turtle": 0.0,
+     "balanced": 1.0,
+     "scripted": 0.0,
+     "rusher": 0.0
+    },
+    "status": "frozen at last E2 update (slot 12 vs gemma-sft-balanced); adaptation does not run during the bracket, so no posterior for this bracket opponent was ever computed"
+   },
+   "traits": {
+    "build_rejections": 0.8,
+    "slow_thinking": 0.875,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+   }
+  }
+ },
+ {
+  "key": "qwen-bracket-turtle-win",
+  "batch": "pmar-bracket-qwen-e2",
+  "match_id": "pmar-qwen-adaptive_vs_llama32-turtle__hs__s2",
+  "start_tick": 10710,
+  "frame_tick": 10790,
+  "replay_sha256": "79e4675014e96955283bd8231268eab7a84d607b0c500ee1a0ed3fdea873d0e2",
+  "replay_bytes": 17575,
+  "final_hash_hex": "000000009195b44d",
+  "winner": 0,
+  "end_ticks": 12000,
+  "end_reason": "tick_cap",
+  "returns": [
+   0.126,
+   -2.5886
+  ],
+  "end_stats": {
+   "0": {
+    "faction": "hackers",
+    "brass": 457,
+    "resources_gathered": 1521,
+    "units_built": 11,
+    "units_lost": 8,
+    "kills": 4,
+    "buildings_built": 3,
+    "buildings_lost": 0,
+    "value_destroyed": 380,
+    "value_lost": 352,
+    "brass_spent": 1564,
+    "hq_hp": 2000,
+    "hq_max_hp": 2000,
+    "pop": 7,
+    "mast_income": 0,
+    "techs": []
+   },
+   "1": {
+    "faction": "suits",
+    "brass": 240,
+    "resources_gathered": 0,
+    "units_built": 0,
+    "units_lost": 4,
+    "kills": 8,
+    "buildings_built": 0,
+    "buildings_lost": 1,
+    "value_destroyed": 352,
+    "value_lost": 380,
+    "brass_spent": 260,
+    "hq_hp": 1720,
+    "hq_max_hp": 2200,
+    "pop": 0,
+    "mast_income": 0,
+    "techs": []
+   }
+  },
+  "players_summary": [
+   {
+    "controller": "llm",
+    "decisions": 39,
+    "timeouts": 1,
+    "errors": 4,
+    "avg_latency_ms": 15339.6153846154,
+    "avg_cost_ticks": 307.410256410256,
+    "total_cost_ticks": 11989,
+    "commands": 62,
+    "rejected": 12,
+    "dropped": 0,
+    "orders_mode": "strategy",
+    "orders": 0
+   },
+   {
+    "controller": "llm",
+    "decisions": 152,
+    "timeouts": 1,
+    "errors": 2,
+    "avg_latency_ms": 2583.09210526316,
+    "avg_cost_ticks": 52.1644736842105,
+    "total_cost_ticks": 7929,
+    "commands": 107,
+    "rejected": 88,
+    "dropped": 0,
+    "orders_mode": "strategy",
+    "orders": 0
+   }
+  ],
+  "obs_at_frame": {
+   "0": {
+    "tick": 10665,
+    "faction": "hackers",
+    "brass": 160,
+    "pop": 15,
+    "pop_cap": 25,
+    "hq": {
+     "x": 10.0,
+     "y": 10.0,
+     "hp": 2000,
+     "max_hp": 2000
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 6.5,
+      "hp": 282,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 10.5,
+      "hp": 266,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 14.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 6.5,
+      "hp": 218,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 10.5,
+      "y": 14.5,
+      "hp": 258,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 10.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 2.5,
+      "hp": 215,
+      "done": false
+     },
+     {
+      "type": "depot",
+      "x": 6.5,
+      "y": 14.5,
+      "hp": 450,
+      "done": true
+     }
+    ],
+    "units": [
+     {
+      "id": 3,
+      "type": "worker",
+      "x": 7.0,
+      "y": 6.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 4,
+      "type": "worker",
+      "x": 7.5,
+      "y": 6.8,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 5,
+      "type": "worker",
+      "x": 6.6,
+      "y": 10.3,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 6,
+      "type": "worker",
+      "x": 4.6,
+      "y": 9.0,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 59,
+      "type": "infantry",
+      "x": 54.4,
+      "y": 59.5,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 60,
+      "type": "infantry",
+      "x": 61.8,
+      "y": 56.2,
+      "hp": 23,
+      "state": "attacking"
+     },
+     {
+      "id": 61,
+      "type": "infantry",
+      "x": 63.8,
+      "y": 55.5,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 62,
+      "type": "infantry",
+      "x": 63.0,
+      "y": 55.6,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 63,
+      "type": "infantry",
+      "x": 62.7,
+      "y": 56.1,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 64,
+      "type": "infantry",
+      "x": 63.2,
+      "y": 56.5,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 65,
+      "type": "infantry",
+      "x": 61.7,
+      "y": 55.5,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 66,
+      "type": "infantry",
+      "x": 63.4,
+      "y": 55.0,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 67,
+      "type": "infantry",
+      "x": 64.5,
+      "y": 55.6,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 68,
+      "type": "infantry",
+      "x": 62.1,
+      "y": 55.1,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 69,
+      "type": "infantry",
+      "x": 62.7,
+      "y": 55.0,
+      "hp": 50,
+      "state": "attacking"
+     }
+    ],
+    "army_count": 11,
+    "army_hp": 523,
+    "worker_count": 4,
+    "visible_enemies": 2,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      10,
+      10
+     ],
+     "enemy_start": [
+      62,
+      62
+     ]
+    }
+   },
+   "1": {
+    "tick": 10730,
+    "faction": "suits",
+    "brass": 290,
+    "pop": 0,
+    "pop_cap": 15,
+    "hq": {
+     "x": 62.0,
+     "y": 62.0,
+     "hp": 2126,
+     "max_hp": 2200
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 65.5,
+      "hp": 57,
+      "done": false
+     }
+    ],
+    "units": [],
+    "army_count": 0,
+    "army_hp": 0,
+    "worker_count": 0,
+    "visible_enemies": 10,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "none",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      62,
+      62
+     ],
+     "enemy_start": [
+      10,
+      10
+     ]
+    }
+   }
+  },
+  "obs_ticks": {
+   "0": 10665,
+   "1": 10730
+  },
+  "hq_hp_after_frame": {
+   "0": [
+    [
+     11031,
+     2000
+    ],
+    [
+     11545,
+     2000
+    ],
+    [
+     11807,
+     2000
+    ]
+   ],
+   "1": [
+    [
+     10826,
+     2067
+    ],
+    [
+     11337,
+     1854
+    ],
+    [
+     11983,
+     1724
+    ]
+   ]
+  },
+  "p0_decisions_up_to_frame": [
+   {
+    "tick": 10059,
+    "commands": 4,
+    "rejected": 2,
+    "thinking": "PLAN: I have 4 idle workers and need to assign them to brass nodes for efficient gathering. I'll also continue training infantry at my barracks to build up the army for the push towards the enemy HQ. "
+   },
+   {
+    "tick": 10391,
+    "commands": 1,
+    "rejected": 0,
+    "thinking": "PLAN: I need to assign my workers to gather brass from available nodes since all 4 are idle. Then I should queue infantry at my finished barracks (54 and 57) once I have enough brass, but currently I "
+   },
+   {
+    "tick": 10665,
+    "commands": 3,
+    "rejected": 0,
+    "thinking": "PLAN: I have 11 infantry ready to attack the enemy HQ. I will group them and send them to attack the enemy HQ at (62,62) immediately. I will also assign my workers to gather brass from nearby nodes to"
+   }
+  ],
+  "p0_rejection_totals": {
+   "commands": 64,
+   "rejected": 13
+  },
+  "title": "Eleven infantry, an empty base \u2014 qwen bracket vs llama32-turtle",
+  "player_labels": [
+   "pmar-qwen-adaptive",
+   "llama32-turtle"
+  ],
+  "beliefs": {
+   "weights_in_force": {
+    "rusher": 0.3447986893198676,
+    "turtle": 0.16584320388080195,
+    "balanced": 0.1583004376515378,
+    "harasser": 0.15452905453690588,
+    "sieger": 0.17652861461088676
+   },
+   "weights_source": "pmar_state.json in pmar-bracket-qwen-e2 (frozen E2 final state, step 12, ledger 13)",
+   "ledger_version": 13,
+   "kl_from_prior": 0.2685141333537833,
+   "l2_from_prior": 0.39748251761994613,
+   "opponent_posterior": {
+    "value": {
+     "turtle": 0.0,
+     "balanced": 1.0,
+     "scripted": 0.0,
+     "rusher": 0.0
+    },
+    "status": "frozen at last E2 update (slot 12 vs gemma-sft-balanced); adaptation does not run during the bracket, so no posterior for this bracket opponent was ever computed"
+   },
+   "traits": {
+    "build_rejections": 0.8,
+    "slow_thinking": 0.875,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+   }
+  }
+ },
+ {
+  "key": "qwen-e2-gemma-draw",
+  "batch": "pmar-ab-20261219",
+  "match_id": "pmar-adaptive_vs_gemma-sft-balanced__hs__s3",
+  "start_tick": 11420,
+  "frame_tick": 11500,
+  "replay_sha256": "df7f2d5639d1c92b37979fcf553fe058d7194ed59e247a9a7f586e701dbdfd1d",
+  "replay_bytes": 44452,
+  "final_hash_hex": "00000000dc789644",
+  "winner": 2,
+  "end_ticks": 12000,
+  "end_reason": "tick_cap",
+  "returns": [
+   -0.6353,
+   5.1567
+  ],
+  "end_stats": {
+   "0": {
+    "faction": "hackers",
+    "brass": 232,
+    "resources_gathered": 1800,
+    "units_built": 12,
+    "units_lost": 3,
+    "kills": 1,
+    "buildings_built": 7,
+    "buildings_lost": 3,
+    "value_destroyed": 85,
+    "value_lost": 552,
+    "brass_spent": 2068,
+    "hq_hp": 2000,
+    "hq_max_hp": 2000,
+    "pop": 13,
+    "mast_income": 0,
+    "techs": []
+   },
+   "1": {
+    "faction": "suits",
+    "brass": 660,
+    "resources_gathered": 6870,
+    "units_built": 39,
+    "units_lost": 1,
+    "kills": 3,
+    "buildings_built": 18,
+    "buildings_lost": 0,
+    "value_destroyed": 552,
+    "value_lost": 85,
+    "brass_spent": 6710,
+    "hq_hp": 2200,
+    "hq_max_hp": 2200,
+    "pop": 60,
+    "mast_income": 520,
+    "techs": []
+   }
+  },
+  "players_summary": [
+   {
+    "controller": "llm",
+    "decisions": 83,
+    "timeouts": 0,
+    "errors": 0,
+    "avg_latency_ms": 7169.49397590361,
+    "avg_cost_ticks": 143.89156626506,
+    "total_cost_ticks": 11943,
+    "commands": 221,
+    "rejected": 87,
+    "dropped": 0,
+    "orders_mode": "strategy",
+    "orders": 0
+   },
+   {
+    "controller": "llm",
+    "decisions": 325,
+    "timeouts": 1,
+    "errors": 1,
+    "avg_latency_ms": 1328.89230769231,
+    "avg_cost_ticks": 27.0769230769231,
+    "total_cost_ticks": 8800,
+    "commands": 257,
+    "rejected": 97,
+    "dropped": 0,
+    "orders_mode": "strategy",
+    "orders": 0
+   }
+  ],
+  "obs_at_frame": {
+   "0": {
+    "tick": 11450,
+    "faction": "hackers",
+    "brass": 133,
+    "pop": 14,
+    "pop_cap": 15,
+    "hq": {
+     "x": 10.0,
+     "y": 10.0,
+     "hp": 2000,
+     "max_hp": 2000
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 6.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 10.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 14.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 6.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 2.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 18.5,
+      "y": 10.5,
+      "hp": 249,
+      "done": false
+     },
+     {
+      "type": "barracks",
+      "x": 10.5,
+      "y": 14.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 6.5,
+      "y": 14.5,
+      "hp": 361,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 22.5,
+      "y": 9.5,
+      "hp": 356,
+      "done": false
+     }
+    ],
+    "units": [
+     {
+      "id": 3,
+      "type": "worker",
+      "x": 7.3,
+      "y": 5.2,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 4,
+      "type": "worker",
+      "x": 6.9,
+      "y": 6.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 5,
+      "type": "worker",
+      "x": 9.7,
+      "y": 4.5,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 6,
+      "type": "worker",
+      "x": 5.2,
+      "y": 7.3,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 99,
+      "type": "infantry",
+      "x": 18.6,
+      "y": 4.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 105,
+      "type": "infantry",
+      "x": 19.2,
+      "y": 4.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 109,
+      "type": "infantry",
+      "x": 22.2,
+      "y": 5.2,
+      "hp": 37,
+      "state": "idle"
+     },
+     {
+      "id": 111,
+      "type": "infantry",
+      "x": 21.6,
+      "y": 5.3,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 113,
+      "type": "infantry",
+      "x": 19.8,
+      "y": 4.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 118,
+      "type": "infantry",
+      "x": 21.8,
+      "y": 4.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 120,
+      "type": "infantry",
+      "x": 21.1,
+      "y": 4.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 125,
+      "type": "infantry",
+      "x": 20.5,
+      "y": 4.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 126,
+      "type": "infantry",
+      "x": 12.5,
+      "y": 16.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 128,
+      "type": "infantry",
+      "x": 16.5,
+      "y": 12.5,
+      "hp": 50,
+      "state": "idle"
+     }
+    ],
+    "army_count": 10,
+    "army_hp": 487,
+    "worker_count": 4,
+    "visible_enemies": 0,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "enemy",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "enemy",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "enemy",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "none",
+      "progress": 10,
+      "capturing": "enemy",
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      10,
+      10
+     ],
+     "enemy_start": [
+      62,
+      62
+     ]
+    }
+   },
+   "1": {
+    "tick": 11478,
+    "faction": "suits",
+    "brass": 985,
+    "pop": 60,
+    "pop_cap": 60,
+    "hq": {
+     "x": 62.0,
+     "y": 62.0,
+     "hp": 2200,
+     "max_hp": 2200
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 65.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 65.5,
+      "y": 57.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 61.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 53.5,
+      "y": 67.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 53.5,
+      "y": 63.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 61.5,
+      "y": 57.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 57.5,
+      "y": 57.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 49.5,
+      "y": 62.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 49.5,
+      "y": 53.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "lab",
+      "x": 69.5,
+      "y": 55.5,
+      "hp": 600,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 66.5,
+      "y": 54.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 65.5,
+      "y": 51.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 44.5,
+      "y": 63.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 30.5,
+      "y": 63.5,
+      "hp": 550,
+      "done": true
+     },
+     {
+      "type": "factory",
+      "x": 40.5,
+      "y": 62.5,
+      "hp": 750,
+      "done": true
+     },
+     {
+      "type": "factory",
+      "x": 61.5,
+      "y": 54.5,
+      "hp": 750,
+      "done": true
+     },
+     {
+      "type": "factory",
+      "x": 26.5,
+      "y": 62.5,
+      "hp": 269,
+      "done": false
+     },
+     {
+      "type": "factory",
+      "x": 50.5,
+      "y": 70.5,
+      "hp": 255,
+      "done": false
+     }
+    ],
+    "units": [
+     {
+      "id": 7,
+      "type": "worker",
+      "x": 32.5,
+      "y": 65.8,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 8,
+      "type": "worker",
+      "x": 27.2,
+      "y": 65.5,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 9,
+      "type": "worker",
+      "x": 39.5,
+      "y": 65.8,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 10,
+      "type": "worker",
+      "x": 41.5,
+      "y": 8.1,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 57,
+      "type": "worker",
+      "x": 65.5,
+      "y": 66.9,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 61,
+      "type": "worker",
+      "x": 41.5,
+      "y": 8.7,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 62,
+      "type": "worker",
+      "x": 65.5,
+      "y": 66.9,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 63,
+      "type": "worker",
+      "x": 51.3,
+      "y": 65.5,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 65,
+      "type": "worker",
+      "x": 65.5,
+      "y": 66.6,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 66,
+      "type": "worker",
+      "x": 29.0,
+      "y": 67.2,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 67,
+      "type": "worker",
+      "x": 30.4,
+      "y": 67.5,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 68,
+      "type": "infantry",
+      "x": 14.8,
+      "y": 44.9,
+      "hp": 105,
+      "state": "moving"
+     },
+     {
+      "id": 69,
+      "type": "worker",
+      "x": 48.3,
+      "y": 68.5,
+      "hp": 50,
+      "state": "building"
+     },
+     {
+      "id": 72,
+      "type": "infantry",
+      "x": 13.6,
+      "y": 49.4,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 75,
+      "type": "infantry",
+      "x": 14.5,
+      "y": 50.5,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 76,
+      "type": "worker",
+      "x": 28.7,
+      "y": 60.5,
+      "hp": 50,
+      "state": "building"
+     },
+     {
+      "id": 77,
+      "type": "worker",
+      "x": 65.1,
+      "y": 65.1,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 79,
+      "type": "worker",
+      "x": 34.6,
+      "y": 62.5,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 81,
+      "type": "worker",
+      "x": 46.5,
+      "y": 65.8,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 82,
+      "type": "infantry",
+      "x": 16.5,
+      "y": 46.4,
+      "hp": 105,
+      "state": "moving"
+     },
+     {
+      "id": 83,
+      "type": "worker",
+      "x": 42.9,
+      "y": 67.5,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 84,
+      "type": "infantry",
+      "x": 15.5,
+      "y": 49.6,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 85,
+      "type": "infantry",
+      "x": 13.2,
+      "y": 50.0,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 86,
+      "type": "worker",
+      "x": 67.5,
+      "y": 59.7,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 87,
+      "type": "worker",
+      "x": 64.5,
+      "y": 66.8,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 88,
+      "type": "infantry",
+      "x": 13.4,
+      "y": 48.3,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 89,
+      "type": "infantry",
+      "x": 17.3,
+      "y": 48.4,
+      "hp": 105,
+      "state": "moving"
+     },
+     {
+      "id": 91,
+      "type": "worker",
+      "x": 29.1,
+      "y": 67.5,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 92,
+      "type": "infantry",
+      "x": 15.6,
+      "y": 48.4,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 93,
+      "type": "infantry",
+      "x": 12.5,
+      "y": 49.5,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 96,
+      "type": "infantry",
+      "x": 16.6,
+      "y": 54.6,
+      "hp": 105,
+      "state": "moving"
+     },
+     {
+      "id": 101,
+      "type": "worker",
+      "x": 61.5,
+      "y": 65.8,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 102,
+      "type": "infantry",
+      "x": 14.4,
+      "y": 47.3,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 106,
+      "type": "worker",
+      "x": 65.5,
+      "y": 66.3,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 110,
+      "type": "worker",
+      "x": 42.5,
+      "y": 61.2,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 112,
+      "type": "infantry",
+      "x": 12.5,
+      "y": 50.5,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 115,
+      "type": "infantry",
+      "x": 12.5,
+      "y": 48.5,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 117,
+      "type": "infantry",
+      "x": 13.2,
+      "y": 51.4,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 119,
+      "type": "worker",
+      "x": 66.7,
+      "y": 64.5,
+      "hp": 50,
+      "state": "gathering"
+     },
+     {
+      "id": 122,
+      "type": "infantry",
+      "x": 13.5,
+      "y": 47.5,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 124,
+      "type": "infantry",
+      "x": 16.8,
+      "y": 49.5,
+      "hp": 105,
+      "state": "idle"
+     },
+     {
+      "id": 127,
+      "type": "infantry",
+      "x": 15.5,
+      "y": 51.5,
+      "hp": 105,
+      "state": "idle"
+     }
+    ],
+    "army_count": 18,
+    "army_hp": 1890,
+    "worker_count": 24,
+    "visible_enemies": 0,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "you",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "you",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "you",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "none",
+      "progress": 13,
+      "capturing": "you",
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      62,
+      62
+     ],
+     "enemy_start": [
+      10,
+      10
+     ]
+    }
+   }
+  },
+  "obs_ticks": {
+   "0": 11450,
+   "1": 11478
+  },
+  "hq_hp_after_frame": {
+   "0": [
+    [
+     11699,
+     2000
+    ],
+    [
+     11774,
+     2000
+    ]
+   ],
+   "1": [
+    [
+     11546,
+     2200
+    ],
+    [
+     11990,
+     2200
+    ]
+   ]
+  },
+  "p0_decisions_up_to_frame": [
+   {
+    "tick": 11095,
+    "commands": 6,
+    "rejected": 5,
+    "thinking": "PLAN: I have 10 infantry and plenty of brass. I should start gathering from the nearby nodes to build up reserves while also queuing more infantry at all available barracks to prepare for the HQ push."
+   },
+   {
+    "tick": 11345,
+    "commands": 1,
+    "rejected": 0,
+    "thinking": "PLAN: I have 10 infantry and 4 workers. With 133 brass, I can afford to train 5 infantry at one barracks (cost 220) is too expensive, but I should first assign all workers to gather from nearby nodes "
+   },
+   {
+    "tick": 11450,
+    "commands": 6,
+    "rejected": 6,
+    "thinking": "PLAN: I have a strong infantry force ready and plenty of workers gathering brass. With no visible enemies, I should continue training infantry at all barracks to build up the army for the HQ push. I'l"
+   }
+  ],
+  "p0_rejection_totals": {
+   "commands": 227,
+   "rejected": 93
+  },
+  "title": "Outnumbered four to one, HQ untouched \u2014 the E2 draw vs Gemma",
+  "player_labels": [
+   "pmar-qwen-adaptive (E2 adaptive arm)",
+   "gemma-sft-balanced"
+  ],
+  "beliefs": {
+   "slot": 11,
+   "weights_in_force": {
+    "rusher": 0.3615,
+    "turtle": 0.1614,
+    "balanced": 0.1542,
+    "harasser": 0.1506,
+    "sieger": 0.1723
+   },
+   "weights_after": {
+    "rusher": 0.3529,
+    "turtle": 0.164,
+    "balanced": 0.1566,
+    "harasser": 0.1529,
+    "sieger": 0.1734
+   },
+   "weights_source": "e2_results.json slot 11 adaptation (pmar-ab-20261219)",
+   "ledger_version_after": 12,
+   "kl_from_prior_after": 0.25643746340375784,
+   "opponent_posterior": {
+    "value": {
+     "turtle": 6.529191022361422e-15,
+     "balanced": 0.9999999999999887,
+     "scripted": 0.0,
+     "rusher": 4.8685142767186675e-15
+    },
+    "status": "computed after this match from its trace (adaptation.opponent_posterior, slot 11)"
+   },
+   "traits_after": {
+    "build_rejections": 0.7777777777777778,
+    "slow_thinking": 0.8666666666666667,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+   },
+   "match_record": {
+    "outcome": "draw",
+    "margin": -5.792,
+    "rejection_rate": 0.40969162995594716,
+    "commands": 227,
+    "rejected": 93,
+    "verified": true
+   }
+  }
+ },
+ {
+  "key": "llama-e2-capacity-failure",
+  "batch": "pmar-ab-llama-20261220",
+  "match_id": "pmar-adaptive_vs_scripted-hard__sh__s1",
+  "start_tick": 5370,
+  "frame_tick": 5450,
+  "replay_sha256": "48a102e3117e7468d7bdc00cd1f5a176951ab7aef6c63724920b92d9ebffa11e",
+  "replay_bytes": 24135,
+  "final_hash_hex": "0000000046f638a8",
+  "winner": 1,
+  "end_ticks": 6015,
+  "end_reason": "hq",
+  "returns": [
+   -1.8169,
+   4.76929999999999
+  ],
+  "end_stats": {
+   "0": {
+    "faction": "suits",
+    "brass": 290,
+    "resources_gathered": 0,
+    "units_built": 0,
+    "units_lost": 3,
+    "kills": 8,
+    "buildings_built": 0,
+    "buildings_lost": 1,
+    "value_destroyed": 432,
+    "value_lost": 165,
+    "brass_spent": 210,
+    "hq_hp": 0,
+    "hq_max_hp": 2200,
+    "pop": 0,
+    "mast_income": 0,
+    "techs": []
+   },
+   "1": {
+    "faction": "hackers",
+    "brass": 304,
+    "resources_gathered": 3796,
+    "units_built": 49,
+    "units_lost": 8,
+    "kills": 3,
+    "buildings_built": 9,
+    "buildings_lost": 0,
+    "value_destroyed": 165,
+    "value_lost": 432,
+    "brass_spent": 3992,
+    "hq_hp": 2000,
+    "hq_max_hp": 2000,
+    "pop": 59,
+    "mast_income": 370,
+    "techs": []
+   }
+  },
+  "players_summary": [
+   {
+    "controller": "llm",
+    "decisions": 69,
+    "timeouts": 1,
+    "errors": 0,
+    "avg_latency_ms": 3030.21739130435,
+    "avg_cost_ticks": 61.1304347826087,
+    "total_cost_ticks": 4218,
+    "commands": 54,
+    "rejected": 48,
+    "dropped": 0,
+    "orders_mode": "strategy",
+    "orders": 0
+   },
+   {
+    "controller": "scripted",
+    "decisions": 287,
+    "timeouts": 0,
+    "errors": 0,
+    "avg_latency_ms": 0.0,
+    "avg_cost_ticks": 0.0,
+    "total_cost_ticks": 0,
+    "commands": 192,
+    "rejected": 0,
+    "dropped": 0
+   }
+  ],
+  "obs_at_frame": {
+   "0": {
+    "tick": 5435,
+    "faction": "suits",
+    "brass": 290,
+    "pop": 0,
+    "pop_cap": 15,
+    "hq": {
+     "x": 10.0,
+     "y": 10.0,
+     "hp": 1471,
+     "max_hp": 2200
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 14.5,
+      "y": 6.5,
+      "hp": 461,
+      "done": false
+     }
+    ],
+    "units": [],
+    "army_count": 0,
+    "army_hp": 0,
+    "worker_count": 0,
+    "visible_enemies": 14,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "enemy",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "enemy",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "enemy",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "enemy",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      10,
+      10
+     ],
+     "enemy_start": [
+      62,
+      62
+     ]
+    }
+   },
+   "1": {
+    "tick": 5439,
+    "faction": "hackers",
+    "brass": 110,
+    "pop": 56,
+    "pop_cap": 60,
+    "hq": {
+     "x": 62.0,
+     "y": 62.0,
+     "hp": 2000,
+     "max_hp": 2000
+    },
+    "buildings": [
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 65.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 65.5,
+      "y": 57.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "barracks",
+      "x": 57.5,
+      "y": 57.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "sensor",
+      "x": 56.5,
+      "y": 52.5,
+      "hp": 30,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 44.5,
+      "y": 63.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 30.5,
+      "y": 63.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "factory",
+      "x": 53.5,
+      "y": 69.5,
+      "hp": 600,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 51.5,
+      "y": 59.5,
+      "hp": 450,
+      "done": true
+     },
+     {
+      "type": "depot",
+      "x": 61.5,
+      "y": 54.5,
+      "hp": 450,
+      "done": true
+     }
+    ],
+    "units": [
+     {
+      "id": 3,
+      "type": "worker",
+      "x": 34.1,
+      "y": 63.9,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 7,
+      "type": "worker",
+      "x": 41.4,
+      "y": 65.7,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 8,
+      "type": "worker",
+      "x": 27.2,
+      "y": 66.8,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 9,
+      "type": "worker",
+      "x": 46.5,
+      "y": 65.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 10,
+      "type": "worker",
+      "x": 67.5,
+      "y": 59.7,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 51,
+      "type": "worker",
+      "x": 29.5,
+      "y": 66.8,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 52,
+      "type": "worker",
+      "x": 50.5,
+      "y": 63.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 53,
+      "type": "worker",
+      "x": 60.1,
+      "y": 66.9,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 55,
+      "type": "worker",
+      "x": 64.1,
+      "y": 66.1,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 56,
+      "type": "worker",
+      "x": 59.5,
+      "y": 64.8,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 59,
+      "type": "worker",
+      "x": 63.8,
+      "y": 67.5,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 60,
+      "type": "antiarmor",
+      "x": 9.3,
+      "y": 15.2,
+      "hp": 17,
+      "state": "attacking"
+     },
+     {
+      "id": 61,
+      "type": "worker",
+      "x": 28.5,
+      "y": 66.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 62,
+      "type": "infantry",
+      "x": 9.7,
+      "y": 17.0,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 63,
+      "type": "worker",
+      "x": 43.5,
+      "y": 66.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 65,
+      "type": "antiarmor",
+      "x": 8.2,
+      "y": 15.1,
+      "hp": 45,
+      "state": "attacking"
+     },
+     {
+      "id": 67,
+      "type": "infantry",
+      "x": 28.5,
+      "y": 45.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 70,
+      "type": "infantry",
+      "x": 29.5,
+      "y": 45.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 72,
+      "type": "infantry",
+      "x": 28.5,
+      "y": 44.5,
+      "hp": 50,
+      "state": "idle"
+     },
+     {
+      "id": 73,
+      "type": "antiarmor",
+      "x": 7.1,
+      "y": 15.2,
+      "hp": 45,
+      "state": "attacking"
+     },
+     {
+      "id": 74,
+      "type": "worker",
+      "x": 27.2,
+      "y": 65.5,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 75,
+      "type": "infantry",
+      "x": 7.6,
+      "y": 16.1,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 76,
+      "type": "worker",
+      "x": 62.9,
+      "y": 67.5,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 77,
+      "type": "infantry",
+      "x": 9.0,
+      "y": 17.0,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 78,
+      "type": "worker",
+      "x": 32.5,
+      "y": 65.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 80,
+      "type": "infantry",
+      "x": 8.4,
+      "y": 16.9,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 81,
+      "type": "worker",
+      "x": 67.5,
+      "y": 62.9,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 82,
+      "type": "antiarmor",
+      "x": 8.7,
+      "y": 15.4,
+      "hp": 45,
+      "state": "attacking"
+     },
+     {
+      "id": 83,
+      "type": "worker",
+      "x": 63.7,
+      "y": 66.3,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 85,
+      "type": "worker",
+      "x": 65.1,
+      "y": 65.1,
+      "hp": 40,
+      "state": "gathering"
+     },
+     {
+      "id": 86,
+      "type": "infantry",
+      "x": 7.8,
+      "y": 16.9,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 87,
+      "type": "antiarmor",
+      "x": 7.7,
+      "y": 15.5,
+      "hp": 45,
+      "state": "attacking"
+     },
+     {
+      "id": 88,
+      "type": "worker",
+      "x": 63.8,
+      "y": 66.2,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 90,
+      "type": "infantry",
+      "x": 6.0,
+      "y": 16.4,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 91,
+      "type": "infantry",
+      "x": 8.4,
+      "y": 16.3,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 92,
+      "type": "infantry",
+      "x": 6.6,
+      "y": 16.7,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 93,
+      "type": "worker",
+      "x": 66.8,
+      "y": 62.9,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 94,
+      "type": "infantry",
+      "x": 7.2,
+      "y": 16.6,
+      "hp": 50,
+      "state": "attacking"
+     },
+     {
+      "id": 95,
+      "type": "worker",
+      "x": 65.8,
+      "y": 64.5,
+      "hp": 40,
+      "state": "moving"
+     },
+     {
+      "id": 97,
+      "type": "infantry",
+      "x": 12.5,
+      "y": 27.6,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 98,
+      "type": "tank",
+      "x": 14.6,
+      "y": 35.6,
+      "hp": 220,
+      "state": "moving"
+     },
+     {
+      "id": 99,
+      "type": "infantry",
+      "x": 25.7,
+      "y": 49.7,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 100,
+      "type": "infantry",
+      "x": 24.9,
+      "y": 48.9,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 101,
+      "type": "infantry",
+      "x": 46.7,
+      "y": 59.5,
+      "hp": 50,
+      "state": "moving"
+     },
+     {
+      "id": 102,
+      "type": "tank",
+      "x": 49.4,
+      "y": 66.5,
+      "hp": 220,
+      "state": "moving"
+     }
+    ],
+    "army_count": 23,
+    "army_hp": 1437,
+    "worker_count": 22,
+    "visible_enemies": 1,
+    "masts": [
+     {
+      "id": 47,
+      "x": 27.5,
+      "y": 44.5,
+      "owner": "you",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 48,
+      "x": 44.5,
+      "y": 27.5,
+      "owner": "you",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 49,
+      "x": 56.5,
+      "y": 15.5,
+      "owner": "you",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     },
+     {
+      "id": 50,
+      "x": 15.5,
+      "y": 56.5,
+      "owner": "you",
+      "progress": 0,
+      "capturing": null,
+      "contested": false
+     }
+    ],
+    "map": {
+     "name": "district_two",
+     "w": 72,
+     "h": 72,
+     "your_start": [
+      62,
+      62
+     ],
+     "enemy_start": [
+      10,
+      10
+     ]
+    }
+   }
+  },
+  "obs_ticks": {
+   "0": 5435,
+   "1": 5439
+  },
+  "hq_hp_after_frame": {
+   "0": [
+    [
+     5472,
+     1350
+    ],
+    [
+     5832,
+     395
+    ]
+   ],
+   "1": [
+    [
+     5460,
+     2000
+    ],
+    [
+     5964,
+     2000
+    ],
+    [
+     6006,
+     2000
+    ]
+   ]
+  },
+  "p0_decisions_up_to_frame": [
+   {
+    "tick": 5361,
+    "commands": 1,
+    "rejected": 1,
+    "thinking": ""
+   },
+   {
+    "tick": 5398,
+    "commands": 1,
+    "rejected": 1,
+    "thinking": ""
+   },
+   {
+    "tick": 5435,
+    "commands": 1,
+    "rejected": 1,
+    "thinking": ""
+   }
+  ],
+  "p0_rejection_totals": {
+   "commands": 63,
+   "rejected": 48
+  },
+  "title": "No army, no workers, HQ under fire \u2014 the llama capacity ceiling",
+  "player_labels": [
+   "pmar-llama-adaptive (E2 adaptive arm)",
+   "scripted:hard"
+  ],
+  "beliefs": {
+   "slot": 2,
+   "weights_in_force": {
+    "rusher": 0.1046,
+    "turtle": 0.4786,
+    "balanced": 0.2366,
+    "harasser": 0.0756,
+    "sieger": 0.1046
+   },
+   "weights_after": {
+    "rusher": 0.1242,
+    "turtle": 0.4312,
+    "balanced": 0.2278,
+    "harasser": 0.0927,
+    "sieger": 0.1242
+   },
+   "weights_source": "e2_results.json slot 2 adaptation (pmar-ab-llama-20261220)",
+   "ledger_version_after": 3,
+   "kl_from_prior_after": 0.0562962939722061,
+   "opponent_posterior": {
+    "value": {
+     "turtle": 0.0,
+     "balanced": 6.836681153358277e-23,
+     "scripted": 1.0,
+     "rusher": 0.0
+    },
+    "status": "computed after this match from its trace (adaptation.opponent_posterior, slot 2)"
+   },
+   "traits_after": {
+    "build_rejections": 0.4,
+    "slow_thinking": 0.4,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6666666666666666
+   },
+   "match_record": {
+    "outcome": "loss",
+    "margin": -6.586199999999989,
+    "rejection_rate": 0.7619047619047619,
+    "commands": 63,
+    "rejected": 48,
+    "verified": true
+   }
+  }
+ }
+]
