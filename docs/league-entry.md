@@ -1,8 +1,32 @@
 # PM-AR league entry: adaptive bot vs the neon-v2 field
 
-Prepared 2026-12-20 while E2 (qwen) runs. **No matches have been run
-from this prep** — everything below is generated, validated and
-dry-run proven, ready for the moment the E2 qwen series completes.
+Prepared 2026-12-20 while E2 (qwen) ran. **Both brackets have since
+run (2026-12-21)**: qwen 4-14-18, plane rating 1031; llama 0-16-20,
+plane rating 961 — 36/36 replay-verified each. This document is now
+the record of the prep and the run; outcomes are summarised below,
+full numbers in `experiments/bracket_qwen_results.md` and
+`experiments/bracket_llama_results.md`.
+
+## Outcomes (2026-12-21)
+
+- **Qwen bracket** (`pmar-bracket-qwen-e2`,
+  2026-12-20T19:02Z–2026-12-21T03:47Z): 36/36 replay-verified.
+  `pmar-qwen-adaptive` went 4-14-18 — 0-0-6 vs
+  scripted:hard/normal/gemma, 3-3-0 vs qwen35-rusher, 1-5-0 vs
+  llama32-turtle, 0-6-0 vs nemotron30-balanced; unbeaten against
+  the three LLM field seats (4-14-0). Plane rating **1031**
+  (RD 81) vs the static twin's 969. Numbers:
+  `experiments/bracket_qwen_results.md`.
+- **Llama bracket** (`pmar-bracket-llama-e2`,
+  2026-12-21T06:59Z–14:57Z): 36/36 replay-verified.
+  `pmar-llama-adaptive` went 0-16-20 — survives the LLM seats to
+  the tick cap, converts none. Plane rating **961** (RD 78).
+  Numbers: `experiments/bracket_llama_results.md`.
+- One launch fix was needed (repo dbfdb53): the game profile
+  loader caps profile prompts at 600 chars vs the 1158-char
+  adapted qwen prompt, so the adaptive seat is built directly
+  with the E2 serving controller shape; the profile .md remains
+  the human record.
 
 ## What this is
 
@@ -39,7 +63,7 @@ adaptive bot. The adaptive bot enters the rating pool at the standard
 1200/350 seed against the field's evolved ratings — the correct
 league-entry semantics.
 
-## Expected duration
+## Expected duration (prep estimate; actuals in Outcomes)
 
 **~8–11 hours serial**, from measured `league-20261219-b` wall times
 (90 matches): per-opponent medians for the qwen seat — gemma 833 s,
@@ -94,7 +118,7 @@ runner waits for other lanes to clear the box on its own.
    hypotheses and mixture weights per version (Worker joins
    `bot_versions` to `neon_pmar_traits` on `(bot_id, version)`).
 
-## Run command (when E2 qwen completes)
+## Run command (as run, 2026-12-21)
 
 ```sh
 ssh -F ~/workspace/ssh/thor.config thor
