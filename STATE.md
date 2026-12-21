@@ -1,6 +1,6 @@
 # PM-AR programme state
 
-_Last updated: 2026-12-21 (E2 complete both subjects + both league brackets; highlights package built — item 5; cold-user playtest execution cells blocked on runtime execution-risk flag — see item 4). This file is the knowledge-loss guard: update it at every milestone._
+_Last updated: 2026-12-21 (final verdict landed; D9 playtest execution pending Casey) (E2 complete both subjects + both league brackets; highlights package built — item 5; cold-user playtest execution cells blocked on runtime execution-risk flag — see item 4). This file is the knowledge-loss guard: update it at every milestone._
 
 ## Where things stand
 
@@ -23,7 +23,7 @@ _Last updated: 2026-12-21 (E2 complete both subjects + both league brackets; hig
 3. ~~League entry~~ DONE both subjects 2026-12-21: qwen bracket (pmar-bracket-qwen-e2) 4-14-18, 36/36 replay-verified, plane rating 1031 vs static 969 (experiments/bracket_qwen_results.md); llama bracket (pmar-bracket-llama-e2) 0-16-20, 36/36 replay-verified, plane rating 961 (experiments/bracket_llama_results.md). Prep record: docs/league-entry.md (updated to past tense with outcomes 2026-12-21).
 4. Cold-user playtest: run attempted twice; execution cells BLOCKED on runtime execution-risk flag awaiting Casey's go-ahead. Read-only cells done (9 PASS, 7/8 partial-pass); deficits D9-D12 logged in workspace evidence ~/workspace/pmar-playtest-evidence/ and in PLAYTEST-PMAR.md's deficits log. Protocol: PLAYTEST-PMAR.md (12 falsifiable cells; fixtures experiments/playtest_drill.py + experiments/make_synthetic_corpus.py; prep deficits 1-8 recorded there with fixes). Remaining: execution cells once Casey clears the flag, then fill the run report in PLAYTEST-PMAR.md.
 5. ~~Highlights package~~ **DONE 2026-12-21** (docs/highlights/HIGHLIGHTS.md): E1 curve regenerated on the frozen corpus with E1's estimator (reproduces 96.9% @2000 exactly; the previous 83-match curve read 97.6% and was replaced), weight-trajectory + beliefs + budget charts for both subjects, per-slot margin story (qwen H1 PASS visible, llama flat), four game-rendered replay frames with 8 s clips and trace-reconstructed state diagrams captioned with mixture weights, opponent posteriors, match ids and replay_sha256, and dashboard captures at iPad/desktop widths from real pmar.json (ledger v13). Generators: experiments/highlights_{e1,trajectory,margins,moments,frames}.py.
-6. Final verdict: what PM-AR measurably bought (or didn't), deficits owned.
+6. ~~Final verdict~~ DONE 2026-12-21 (docs/FINAL-VERDICT.md): PM-AR bought measurable margin + rating for the capable subject (qwen +62 Glicko vs static twin, unbeaten vs LLM seats, H1/H3 PASS), nothing measurable for the capacity-bound 3B (llama H1 FAIL by 0.04); H2 (rejection decline) failed on both subjects; scripted/gemma ceiling unbroken in 120 matches; opponent modelling + auditable trait state + failure-honesty machinery held live. Only open item: playtest execution cells (D9) awaiting Casey go-ahead past the execution-risk flag.
 
 ## Coordination
 
