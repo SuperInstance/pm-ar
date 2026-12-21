@@ -1,6 +1,6 @@
 # PM-AR programme state
 
-_Last updated: 2026-12-21 (E2 complete both subjects + both league brackets; cold-user playtest execution cells blocked on runtime execution-risk flag — see item 4). This file is the knowledge-loss guard: update it at every milestone._
+_Last updated: 2026-12-21 (E2 complete both subjects + both league brackets; highlights package built — item 5; cold-user playtest execution cells blocked on runtime execution-risk flag — see item 4). This file is the knowledge-loss guard: update it at every milestone._
 
 ## Where things stand
 
@@ -22,7 +22,7 @@ _Last updated: 2026-12-21 (E2 complete both subjects + both league brackets; col
 2. ~~E2 llama32 second subject (--subject llama)~~ DONE 2026-12-21 (experiments/e2_llama_results.md): H1 FAIL by 0.04 (late margin -6.223 vs -6.183), H2 FAIL (pooled rejected/commands 0.613->0.662), H3 PASS (0-1-11 vs 0-0-12); capacity-bound — both arms ~60% pooled rejection (adaptive 0.638, static 0.601).
 3. ~~League entry~~ DONE both subjects 2026-12-21: qwen bracket (pmar-bracket-qwen-e2) 4-14-18, 36/36 replay-verified, plane rating 1031 vs static 969 (experiments/bracket_qwen_results.md); llama bracket (pmar-bracket-llama-e2) 0-16-20, 36/36 replay-verified, plane rating 961 (experiments/bracket_llama_results.md). Prep record: docs/league-entry.md (updated to past tense with outcomes 2026-12-21).
 4. Cold-user playtest: run attempted twice; execution cells BLOCKED on runtime execution-risk flag awaiting Casey's go-ahead. Read-only cells done (9 PASS, 7/8 partial-pass); deficits D9-D12 logged in workspace evidence ~/workspace/pmar-playtest-evidence/ and in PLAYTEST-PMAR.md's deficits log. Protocol: PLAYTEST-PMAR.md (12 falsifiable cells; fixtures experiments/playtest_drill.py + experiments/make_synthetic_corpus.py; prep deficits 1-8 recorded there with fixes). Remaining: execution cells once Casey clears the flag, then fill the run report in PLAYTEST-PMAR.md.
-5. Highlights package: PARTIAL. docs/highlights/ holds the E1 posterior curve only (e1-posterior-curve.json + e1-posterior-curve.svg, at 2026-12-21 read). Trajectory charts (experiments/highlights_trajectory.py exists), replay frames captioned with bot beliefs, and dashboard shots are not yet in docs/highlights/. Real artifacts only.
+5. ~~Highlights package~~ **DONE 2026-12-21** (docs/highlights/HIGHLIGHTS.md): E1 curve regenerated on the frozen corpus with E1's estimator (reproduces 96.9% @2000 exactly; the previous 83-match curve read 97.6% and was replaced), weight-trajectory + beliefs + budget charts for both subjects, per-slot margin story (qwen H1 PASS visible, llama flat), four game-rendered replay frames with 8 s clips and trace-reconstructed state diagrams captioned with mixture weights, opponent posteriors, match ids and replay_sha256, and dashboard captures at iPad/desktop widths from real pmar.json (ledger v13). Generators: experiments/highlights_{e1,trajectory,margins,moments,frames}.py.
 6. Final verdict: what PM-AR measurably bought (or didn't), deficits owned.
 
 ## Coordination
