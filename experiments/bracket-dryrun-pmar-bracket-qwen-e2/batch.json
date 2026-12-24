@@ -1,0 +1,207 @@
+{
+ "batch_id": "pmar-bracket-qwen-e2",
+ "_doc": "PM-AR league bracket: pmar-qwen-adaptive vs the neon-v2 field (scripted:hard, scripted:normal, gemma-sft-balanced, qwen35-rusher, llama32-turtle, nemotron30-balanced); star bracket, both faction orders. Field-vs-field pairings already exist in league-20261219-b.",
+ "base_config": {
+  "max_ticks": 12000,
+  "time_mode": "fast",
+  "ruleset": "v2"
+ },
+ "pairings": [
+  {
+   "name": "pmar-qwen-adaptive_vs_scripted-hard",
+   "p0": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "qwen3.5:9b",
+    "plan": true,
+    "profile": "pmar-qwen-adaptive",
+    "prompt": "rules",
+    "strategy": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+    "type": "llm",
+    "think": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "hard"
+   }
+  },
+  {
+   "name": "pmar-qwen-adaptive_vs_scripted-normal",
+   "p0": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "qwen3.5:9b",
+    "plan": true,
+    "profile": "pmar-qwen-adaptive",
+    "prompt": "rules",
+    "strategy": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+    "type": "llm",
+    "think": false
+   },
+   "p1": {
+    "type": "scripted",
+    "level": "normal"
+   }
+  },
+  {
+   "name": "pmar-qwen-adaptive_vs_gemma-sft-balanced",
+   "p0": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "qwen3.5:9b",
+    "plan": true,
+    "profile": "pmar-qwen-adaptive",
+    "prompt": "rules",
+    "strategy": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+    "type": "llm",
+    "think": false
+   },
+   "p1": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "neon-brass-gemma",
+    "plan": true,
+    "profile": "gemma-sft-balanced",
+    "prompt": "rules",
+    "strategy": "Play a balanced game. Keep 8 to 10 workers on brass, build a barracks early and a factory when you can afford it. Train a mix of infantry and tanks, keep them together, and attack their hq when your army is clearly bigger. If attacked, pull back to your base and fight there.",
+    "type": "llm"
+   }
+  },
+  {
+   "name": "pmar-qwen-adaptive_vs_qwen35-rusher",
+   "p0": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "qwen3.5:9b",
+    "plan": true,
+    "profile": "pmar-qwen-adaptive",
+    "prompt": "rules",
+    "strategy": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+    "type": "llm",
+    "think": false
+   },
+   "p1": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "qwen3.5:9b",
+    "plan": true,
+    "profile": "qwen35-rusher",
+    "prompt": "rules",
+    "strategy": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit.",
+    "type": "llm"
+   }
+  },
+  {
+   "name": "pmar-qwen-adaptive_vs_llama32-turtle",
+   "p0": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "qwen3.5:9b",
+    "plan": true,
+    "profile": "pmar-qwen-adaptive",
+    "prompt": "rules",
+    "strategy": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+    "type": "llm",
+    "think": false
+   },
+   "p1": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "llama3.2:3b",
+    "plan": true,
+    "profile": "llama32-turtle",
+    "prompt": "rules",
+    "strategy": "Defend first. Keep 12 workers on brass and build a second barracks before you attack. Hold your army next to your hq until you have about 15 units, then attack their hq with all of it. Replace losses before pushing again.",
+    "type": "llm"
+   }
+  },
+  {
+   "name": "pmar-qwen-adaptive_vs_nemotron30-balanced",
+   "p0": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 20000,
+    "mode": "strategy",
+    "model": "qwen3.5:9b",
+    "plan": true,
+    "profile": "pmar-qwen-adaptive",
+    "prompt": "rules",
+    "strategy": "Rush. Keep 6 to 8 workers on brass, build a barracks as soon as you can afford one and a second one soon after. Train infantry nonstop. Attack their hq with your whole army once you have 6 infantry, then keep sending every new unit. When it fits, prioritise tanks and army value over early skirmishes; every unit lost early delays the decisive push. When it fits, protect your workers and fight near your own base where reinforcements arrive fastest. When it fits, keep your army together as one group and only take fights you are favoured to win. When it fits, trade units for their workers whenever the exchange is even or better. Your opponent plays a standard balanced game: match their economy, scout their army size before committing, and attack when you are ahead. Only order a building when you have the brass and a free building spot; never repeat a build order that was just rejected \u2014 gather or train instead. Decide fast: prefer the obvious good order over the perfect one; never spend a turn re-planning what is already in motion. When your base is threatened, pull every unit home and fight next to your hq; do not chase raiders across the map.",
+    "type": "llm",
+    "think": false
+   },
+   "p1": {
+    "advisor": false,
+    "advisor_pick": false,
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434",
+    "max_commands": 12,
+    "max_think_ms": 60000,
+    "mode": "strategy",
+    "model": "nemotron-3-nano:30b",
+    "plan": true,
+    "profile": "nemotron30-balanced",
+    "prompt": "rules",
+    "strategy": "Play for the long game but do not stall. Keep 10 workers on brass, build a barracks and a factory, and mix tanks with infantry. Scout the middle, fight only when you outnumber them, and pull wounded units back. Attack their hq with your full army once it is clearly stronger.",
+    "type": "llm"
+   }
+  }
+ ],
+ "seeds": {
+  "start": 1,
+  "count": 3
+ },
+ "factions": [
+  [
+   "hackers",
+   "suits"
+  ],
+  [
+   "suits",
+   "hackers"
+  ]
+ ]
+}

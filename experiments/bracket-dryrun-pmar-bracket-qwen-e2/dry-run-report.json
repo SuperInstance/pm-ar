@@ -1,0 +1,119 @@
+{
+ "generated_at": "2026-12-20T19:00:03.118820+00:00",
+ "batch_id": "pmar-bracket-qwen-e2",
+ "profile": "pmar-qwen-adaptive",
+ "state": {
+  "batch_id": "pmar-ab-20261219",
+  "step": 12,
+  "ledger_version": 13
+ },
+ "checks": [
+  {
+   "name": "state valid (slug/model/prompt/ledger/weights/traits)",
+   "ok": true,
+   "detail": "user_id=pmar-qwen-adaptive step=12 ledger=13"
+  },
+  {
+   "name": "profile frontmatter keys within game KEYS",
+   "ok": true,
+   "detail": "keys=['description', 'max_think_ms', 'model', 'name', 'think']"
+  },
+  {
+   "name": "profile name == user_id (trait-attachment identity)",
+   "ok": true,
+   "detail": "name=pmar-qwen-adaptive"
+  },
+  {
+   "name": "profile model == state model",
+   "ok": true,
+   "detail": "ollama:qwen3.5:9b"
+  },
+  {
+   "name": "profile strategy == state prompt",
+   "ok": true,
+   "detail": "1158 chars"
+  },
+  {
+   "name": "profile serving mirrors E2 arm (think off, 20s cap)",
+   "ok": true,
+   "detail": "think=false max_think_ms=20000"
+  },
+  {
+   "name": "field controllers template-matched (no drift)",
+   "ok": true,
+   "detail": "7 seats from league-20261219-b"
+  },
+  {
+   "name": "adaptive controller identity/serving",
+   "ok": true,
+   "detail": "{\"profile\": \"pmar-qwen-adaptive\", \"model\": \"qwen3.5:9b\", \"think\": false, \"max_think_ms\": 20000}"
+  },
+  {
+   "name": "batch matrix complete",
+   "ok": true,
+   "detail": "6 pairings x 3 seeds x 2 orders = 36 matches"
+  },
+  {
+   "name": "batch id free (no standings yet)",
+   "ok": true,
+   "detail": "/home/caseydigennaro/neon-brass-thor/system/results/pmar-bracket-qwen-e2-standings.json"
+  },
+  {
+   "name": "batch dir absent (fresh bracket)",
+   "ok": true,
+   "detail": "/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2"
+  },
+  {
+   "name": "batch id sorts after pmar-ab-20261219 (trait last-wins)",
+   "ok": true,
+   "detail": "pmar-bracket-qwen-e2"
+  },
+  {
+   "name": "season registration",
+   "ok": true,
+   "detail": "registered=neon-v2"
+  },
+  {
+   "name": "trait payload valid (trait-sync rules)",
+   "ok": true,
+   "detail": "{\"bot_id\": \"neon:pmar-qwen-adaptive\", \"version\": \"pmar-ledger-13\", \"trait_hypotheses\": {\"build_rejections\": 0.8, \"slow_thinking\": 0.875, \"wait_heavy\": 0.5, \"economy_neglect\": 0.6}, \"mixture_weights\": {\"rusher\": 0.3447986"
+  },
+  {
+   "name": "duration estimate from measured league-b walls",
+   "ok": true,
+   "detail": "~8.2h median-sum, ~10.9h mean-scaled (+ verify/warm)"
+  }
+ ],
+ "matrix_matches": 36,
+ "trait_payload": {
+  "bot_id": "neon:pmar-qwen-adaptive",
+  "version": "pmar-ledger-13",
+  "trait_hypotheses": {
+   "build_rejections": 0.8,
+   "slow_thinking": 0.875,
+   "wait_heavy": 0.5,
+   "economy_neglect": 0.6
+  },
+  "mixture_weights": {
+   "rusher": 0.3447986893198676,
+   "turtle": 0.16584320388080195,
+   "balanced": 0.1583004376515378,
+   "harasser": 0.15452905453690588,
+   "sieger": 0.17652861461088676
+  }
+ },
+ "duration_estimate": {
+  "per_opponent_median_s": {
+   "scripted:hard": 368,
+   "scripted:normal": 418,
+   "gemma-sft-balanced": 833,
+   "qwen35-rusher": 1190,
+   "llama32-turtle": 944,
+   "nemotron30-balanced": 1190
+  },
+  "mirror_proxy_s": 1190,
+  "median_sum_h": 8.2,
+  "mean_scaled_h": 10.9,
+  "source": "league-20261219-b manifest wall_s (90 matches)"
+ }
+}

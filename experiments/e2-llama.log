@@ -1,0 +1,79 @@
+2026-12-21T03:49:58.190786+00:00 archetype model fit on 122 matches
+2026-12-21T03:49:58.192970+00:00 subject=llama model=llama3.2:3b batch=pmar-ab-llama-20261220
+2026-12-21T03:49:58.192992+00:00 static twin prompt == adaptive start prompt: Defend first. Keep 12 workers on brass and build a second ba...
+2026-12-21T03:49:58.242732+00:00 portal courtesy ok (0.03s); proceeding
+2026-12-21T03:53:23.744832+00:00 warmed llama3.2:3b
+2026-12-21T03:54:10.962065+00:00 warmed neon-brass-gemma
+2026-12-21T03:54:10.988843+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T03:54:10.990157+00:00 run pmar-adaptive_vs_scripted-hard__hs__s1
+2026-12-21T04:00:11.747329+00:00 done pmar-adaptive_vs_scripted-hard__hs__s1: loss margin=-8.81 rej=0.723 verified=True
+2026-12-21T04:00:11.775089+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T04:00:11.775457+00:00 run pmar-static_vs_scripted-hard__hs__s1
+2026-12-21T04:05:49.410291+00:00 done pmar-static_vs_scripted-hard__hs__s1: loss margin=-8.34 rej=0.638 verified=True
+2026-12-21T04:05:49.439283+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T04:05:49.439888+00:00 run pmar-adaptive_vs_scripted-hard__sh__s1
+2026-12-21T04:09:27.827877+00:00 done pmar-adaptive_vs_scripted-hard__sh__s1: loss margin=-6.59 rej=0.762 verified=True
+2026-12-21T04:09:27.856505+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T04:09:27.857017+00:00 run pmar-static_vs_scripted-hard__sh__s1
+2026-12-21T04:13:04.997861+00:00 done pmar-static_vs_scripted-hard__sh__s1: loss margin=-6.75 rej=0.641 verified=True
+2026-12-21T04:13:05.026977+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T04:13:05.027542+00:00 run pmar-adaptive_vs_gemma-sft-balanced__hs__s1
+2026-12-21T04:27:08.895915+00:00 done pmar-adaptive_vs_gemma-sft-balanced__hs__s1: draw margin=-5.64 rej=0.546 verified=True
+2026-12-21T04:27:08.916760+00:00 portal courtesy ok (0.00s); proceeding
+2026-12-21T04:27:08.917123+00:00 run pmar-static_vs_gemma-sft-balanced__hs__s1
+2026-12-21T04:45:19.090893+00:00 done pmar-static_vs_gemma-sft-balanced__hs__s1: loss margin=-6.43 rej=0.533 verified=True
+2026-12-21T04:45:19.115877+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T04:45:19.116431+00:00 run pmar-adaptive_vs_gemma-sft-balanced__sh__s1
+2026-12-21T04:53:14.773570+00:00 done pmar-adaptive_vs_gemma-sft-balanced__sh__s1: loss margin=-5.84 rej=0.523 verified=True
+2026-12-21T04:53:14.803475+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T04:53:14.803906+00:00 run pmar-static_vs_gemma-sft-balanced__sh__s1
+2026-12-21T05:00:39.346077+00:00 done pmar-static_vs_gemma-sft-balanced__sh__s1: loss margin=-4.38 rej=0.543 verified=True
+2026-12-21T05:00:39.369107+00:00 portal courtesy ok (0.00s); proceeding
+2026-12-21T05:00:39.369571+00:00 run pmar-adaptive_vs_scripted-hard__hs__s2
+2026-12-21T05:05:32.048950+00:00 done pmar-adaptive_vs_scripted-hard__hs__s2: loss margin=-8.13 rej=0.567 verified=True
+2026-12-21T05:05:32.072067+00:00 portal courtesy ok (0.00s); proceeding
+2026-12-21T05:05:32.072424+00:00 run pmar-static_vs_scripted-hard__hs__s2
+2026-12-21T05:10:27.664386+00:00 done pmar-static_vs_scripted-hard__hs__s2: loss margin=-8.31 rej=0.563 verified=True
+2026-12-21T05:10:27.692217+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:10:27.692749+00:00 run pmar-adaptive_vs_scripted-hard__sh__s2
+2026-12-21T05:13:19.674713+00:00 done pmar-adaptive_vs_scripted-hard__sh__s2: loss margin=-6.62 rej=0.676 verified=True
+2026-12-21T05:13:19.703530+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:13:19.704000+00:00 run pmar-static_vs_scripted-hard__sh__s2
+2026-12-21T05:15:53.474604+00:00 done pmar-static_vs_scripted-hard__sh__s2: loss margin=-6.59 rej=0.681 verified=True
+2026-12-21T05:15:53.504093+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:15:53.504480+00:00 run pmar-adaptive_vs_gemma-sft-balanced__hs__s2
+2026-12-21T05:25:04.888205+00:00 done pmar-adaptive_vs_gemma-sft-balanced__hs__s2: loss margin=-5.39 rej=0.696 verified=True
+2026-12-21T05:25:04.912656+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:25:04.913178+00:00 run pmar-static_vs_gemma-sft-balanced__hs__s2
+2026-12-21T05:36:12.862704+00:00 done pmar-static_vs_gemma-sft-balanced__hs__s2: loss margin=-5.66 rej=0.676 verified=True
+2026-12-21T05:36:12.892083+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:36:12.892670+00:00 run pmar-adaptive_vs_gemma-sft-balanced__sh__s2
+2026-12-21T05:44:09.954422+00:00 done pmar-adaptive_vs_gemma-sft-balanced__sh__s2: loss margin=-4.62 rej=0.729 verified=True
+2026-12-21T05:44:09.983621+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:44:09.983976+00:00 run pmar-static_vs_gemma-sft-balanced__sh__s2
+2026-12-21T05:53:20.969424+00:00 done pmar-static_vs_gemma-sft-balanced__sh__s2: loss margin=-5.25 rej=0.677 verified=True
+2026-12-21T05:53:20.991206+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:53:20.991664+00:00 run pmar-adaptive_vs_scripted-hard__hs__s3
+2026-12-21T05:58:20.121602+00:00 done pmar-adaptive_vs_scripted-hard__hs__s3: loss margin=-7.99 rej=0.616 verified=True
+2026-12-21T05:58:20.148427+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T05:58:20.148745+00:00 run pmar-static_vs_scripted-hard__hs__s3
+2026-12-21T06:03:30.890601+00:00 done pmar-static_vs_scripted-hard__hs__s3: loss margin=-8.75 rej=0.575 verified=True
+2026-12-21T06:03:30.919155+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T06:03:30.919707+00:00 run pmar-adaptive_vs_scripted-hard__sh__s3
+2026-12-21T06:06:39.351629+00:00 done pmar-adaptive_vs_scripted-hard__sh__s3: loss margin=-6.67 rej=0.512 verified=True
+2026-12-21T06:06:39.375322+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T06:06:39.375715+00:00 run pmar-static_vs_scripted-hard__sh__s3
+2026-12-21T06:08:44.448263+00:00 done pmar-static_vs_scripted-hard__sh__s3: loss margin=-6.58 rej=0.571 verified=True
+2026-12-21T06:08:44.471863+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T06:08:44.472246+00:00 run pmar-adaptive_vs_gemma-sft-balanced__hs__s3
+2026-12-21T06:21:40.789589+00:00 done pmar-adaptive_vs_gemma-sft-balanced__hs__s3: loss margin=-7.26 rej=0.709 verified=True
+2026-12-21T06:21:40.812480+00:00 portal courtesy ok (0.00s); proceeding
+2026-12-21T06:21:40.812845+00:00 run pmar-static_vs_gemma-sft-balanced__hs__s3
+2026-12-21T06:32:13.222175+00:00 done pmar-static_vs_gemma-sft-balanced__hs__s3: loss margin=-6.09 rej=0.565 verified=True
+2026-12-21T06:32:13.250955+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T06:32:13.251308+00:00 run pmar-adaptive_vs_gemma-sft-balanced__sh__s3
+2026-12-21T06:41:52.370199+00:00 done pmar-adaptive_vs_gemma-sft-balanced__sh__s3: loss margin=-5.40 rej=0.643 verified=True
+2026-12-21T06:41:52.402069+00:00 portal courtesy ok (0.01s); proceeding
+2026-12-21T06:41:52.402417+00:00 run pmar-static_vs_gemma-sft-balanced__sh__s3
+2026-12-21T06:48:31.620065+00:00 done pmar-static_vs_gemma-sft-balanced__sh__s3: loss margin=-4.76 rej=0.408 verified=True
+2026-12-21T06:48:31.620947+00:00 E2 series complete

@@ -1,0 +1,189 @@
+2026-12-20T19:00:31.004385+00:00 wrote /home/caseydigennaro/neon-brass-thor/system/profiles/pmar-qwen-adaptive.md
+2026-12-20T19:00:31.004613+00:00 season registry: already registered
+trait-sync ok neon:pmar-qwen-adaptive pmar-ledger-13 updated 2026-12-20T18:52:28.002912+00:00 — rides match ingest from batch pmar-ab-20261219 (season neon-v2)
+{
+  "bot_id": "neon:pmar-qwen-adaptive",
+  "version": "pmar-ledger-13",
+  "trait_hypotheses": {
+    "build_rejections": 0.8,
+    "slow_thinking": 0.875,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+  },
+  "mixture_weights": {
+    "rusher": 0.3447986893198676,
+    "turtle": 0.16584320388080195,
+    "balanced": 0.1583004376515378,
+    "harasser": 0.15452905453690588,
+    "sieger": 0.17652861461088676
+  },
+  "updated_at": "2026-12-20T18:52:28.002912+00:00",
+  "batch_id": "pmar-ab-20261219"
+}
+trait-sync: 1 payload(s), 0 invalid
+
+2026-12-20T19:00:31.186534+00:00 state snapshot: /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/pmar_state.json (source /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-ab-20261219/pmar_state.json)
+game did not load profile 'pmar-qwen-adaptive'; errors: [{'error': "the prompt is 1158 characters; the limit is 600 (about 150 tokens), the same cap as a player's strategy (docs/orders.md)", 'file': '/home/caseydigennaro/neon-brass-thor/system/profiles/pmar-qwen-adaptive.md'}]
+2026-12-20T19:02:12.501959+00:00 wrote /home/caseydigennaro/neon-brass-thor/system/profiles/pmar-qwen-adaptive.md
+2026-12-20T19:02:12.502211+00:00 season registry: already registered
+trait-sync ok neon:pmar-qwen-adaptive pmar-ledger-13 updated 2026-12-20T18:52:28.002912+00:00 — batch pmar-bracket-qwen-e2 registered (neon-v2); rides ingest when its standings land
+{
+  "bot_id": "neon:pmar-qwen-adaptive",
+  "version": "pmar-ledger-13",
+  "trait_hypotheses": {
+    "build_rejections": 0.8,
+    "slow_thinking": 0.875,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+  },
+  "mixture_weights": {
+    "rusher": 0.3447986893198676,
+    "turtle": 0.16584320388080195,
+    "balanced": 0.1583004376515378,
+    "harasser": 0.15452905453690588,
+    "sieger": 0.17652861461088676
+  },
+  "updated_at": "2026-12-20T18:52:28.002912+00:00",
+  "batch_id": "pmar-bracket-qwen-e2"
+}
+trait-sync: 1 payload(s), 0 invalid
+
+2026-12-20T19:02:12.657320+00:00 state snapshot: /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/pmar_state.json (source /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-ab-20261219/pmar_state.json)
+2026-12-20T19:02:13.309930+00:00 note: game profile loader did not load 'pmar-qwen-adaptive' (expected past the 600-char profile cap); adaptive seat built directly with E2 serving, strategy 1158 chars
+2026-12-20T19:02:13.311466+00:00 batch /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/batch.json: 6 pairings, 36 matches
+warming deepseek-r1:8b ...
+  warm in 119.7s
+warming gemma3:4b ...
+  warm in 16.9s
+warming llama3.1:8b ...
+  warm in 8.9s
+warming llama3.2:3b ...
+  warm in 13.4s
+warming nemotron-3-nano:30b ...
+  warm in 226.8s
+warming nemotron-3.5-lightning ...
+  warm in 119.5s
+warming neon-brass-gemma ...
+  warm in 62.5s
+warming neon-brass-gemma-v2d ...
+  warm in 22.8s
+warming neon-brass-gemma-v2f ...
+  warm in 20.6s
+warming phi4-mini ...
+  warm in 12.8s
+warming qwen3-coder ...
+  warm in 118.4s
+warming qwen3.5:9b ...
+  warm in 47.0s
+warming qwen3:4b ...
+  warm in 114.1s
+warming qwen3:8b ...
+  warm in 55.7s
+warming smollm3 ...
+batch pmar-bracket-qwen-e2: 36 matches, parallel 1, out /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2
+[ok     ] pmar-qwen-adaptive_vs_scripted-hard__hs__s1      winner=1 ticks=8673 wall=452.9s
+[ok     ] pmar-qwen-adaptive_vs_scripted-hard__hs__s2      winner=1 ticks=8167 wall=414.5s
+[ok     ] pmar-qwen-adaptive_vs_scripted-hard__hs__s3      winner=1 ticks=8227 wall=421.7s
+[ok     ] pmar-qwen-adaptive_vs_scripted-hard__sh__s1      winner=1 ticks=6322 wall=319.8s
+[ok     ] pmar-qwen-adaptive_vs_scripted-hard__sh__s2      winner=1 ticks=6416 wall=324.5s
+[ok     ] pmar-qwen-adaptive_vs_scripted-hard__sh__s3      winner=1 ticks=6386 wall=325.0s
+[ok     ] pmar-qwen-adaptive_vs_scripted-normal__hs__s1    winner=1 ticks=8716 wall=446.1s
+[ok     ] pmar-qwen-adaptive_vs_scripted-normal__hs__s2    winner=1 ticks=9196 wall=472.5s
+[ok     ] pmar-qwen-adaptive_vs_scripted-normal__hs__s3    winner=1 ticks=9177 wall=475.0s
+[ok     ] pmar-qwen-adaptive_vs_scripted-normal__sh__s1    winner=1 ticks=7405 wall=374.5s
+[ok     ] pmar-qwen-adaptive_vs_scripted-normal__sh__s2    winner=1 ticks=7589 wall=393.9s
+[ok     ] pmar-qwen-adaptive_vs_scripted-normal__sh__s3    winner=1 ticks=7016 wall=353.4s
+[ok     ] pmar-qwen-adaptive_vs_gemma-sft-balanced__hs__s1 winner=1 ticks=10270 wall=934.3s
+[ok     ] pmar-qwen-adaptive_vs_gemma-sft-balanced__hs__s2 winner=1 ticks=11481 wall=1051.9s
+[ok     ] pmar-qwen-adaptive_vs_gemma-sft-balanced__hs__s3 winner=1 ticks=10158 wall=920.6s
+[ok     ] pmar-qwen-adaptive_vs_gemma-sft-balanced__sh__s1 winner=1 ticks=6978 wall=653.3s
+[ok     ] pmar-qwen-adaptive_vs_gemma-sft-balanced__sh__s2 winner=1 ticks=8445 wall=774.1s
+[ok     ] pmar-qwen-adaptive_vs_gemma-sft-balanced__sh__s3 winner=1 ticks=9991 wall=957.9s
+[ok     ] pmar-qwen-adaptive_vs_qwen35-rusher__hs__s1      winner=2 ticks=12000 wall=1186.6s
+[ok     ] pmar-qwen-adaptive_vs_qwen35-rusher__hs__s2      winner=0 ticks=12000 wall=1193.2s
+[ok     ] pmar-qwen-adaptive_vs_qwen35-rusher__hs__s3      winner=2 ticks=12000 wall=1188.7s
+[ok     ] pmar-qwen-adaptive_vs_qwen35-rusher__sh__s1      winner=0 ticks=12000 wall=1188.7s
+[ok     ] pmar-qwen-adaptive_vs_qwen35-rusher__sh__s2      winner=0 ticks=12000 wall=1191.5s
+[ok     ] pmar-qwen-adaptive_vs_qwen35-rusher__sh__s3      winner=2 ticks=12000 wall=1125.2s
+[ok     ] pmar-qwen-adaptive_vs_llama32-turtle__hs__s1     winner=2 ticks=12000 wall=893.9s
+[ok     ] pmar-qwen-adaptive_vs_llama32-turtle__hs__s2     winner=0 ticks=12000 wall=996.2s
+[ok     ] pmar-qwen-adaptive_vs_llama32-turtle__hs__s3     winner=2 ticks=12000 wall=934.6s
+[ok     ] pmar-qwen-adaptive_vs_llama32-turtle__sh__s1     winner=2 ticks=12000 wall=1077.6s
+[ok     ] pmar-qwen-adaptive_vs_llama32-turtle__sh__s2     winner=2 ticks=12000 wall=1053.5s
+[ok     ] pmar-qwen-adaptive_vs_llama32-turtle__sh__s3     winner=2 ticks=12000 wall=1044.9s
+[ok     ] pmar-qwen-adaptive_vs_nemotron30-balanced__hs__s1 winner=2 ticks=12000 wall=1241.2s
+[ok     ] pmar-qwen-adaptive_vs_nemotron30-balanced__hs__s2 winner=2 ticks=12000 wall=1220.3s
+[ok     ] pmar-qwen-adaptive_vs_nemotron30-balanced__hs__s3 winner=2 ticks=12000 wall=1187.1s
+[ok     ] pmar-qwen-adaptive_vs_nemotron30-balanced__sh__s1 winner=2 ticks=12000 wall=1189.8s
+[ok     ] pmar-qwen-adaptive_vs_nemotron30-balanced__sh__s2 winner=2 ticks=12000 wall=1200.8s
+[ok     ] pmar-qwen-adaptive_vs_nemotron30-balanced__sh__s3 winner=2 ticks=12000 wall=1193.9s
+matches 36/36 ok, 0 failed, draws 14, avg 10183.7 ticks (8.49 game-min), avg wall 842669.7 ms
+controller                                  n   win%    W    L    D  think_ms  cost_t
+profile:gemma-sft-balanced                  6  100.0    6    0    0    2035.0   41.20
+profile:llama32-turtle                      6    0.0    0    1    5    1673.3   33.97
+profile:nemotron30-balanced                 6    0.0    0    0    6    4495.4   90.39
+profile:pmar-qwen-adaptive                 36   11.1    4   18   14    8618.7  172.87
+profile:qwen35-rusher                       6    0.0    0    3    3    6861.5  137.73
+scripted:hard                               6  100.0    6    0    0       0.0    0.00
+scripted:normal                             6  100.0    6    0    0       0.0    0.00
+faction hackers    n=36 win%=30.6
+faction suits      n=36 win%=30.6
+ruleset v2
+end reasons hq 18, tick_cap 18
+map district_two     n=36 avg 8.49 game-min
+done in 30374.0s -> /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/manifest.json
+{"batch_id": "pmar-bracket-qwen-e2", "out_dir": "/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2", "ok": 36, "failed": 0, "verify": {"checked": 0, "passed": 0}}
+  warm in 25.4s
+2026-12-21T03:44:57.348608+00:00 run_batch exited 0
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_gemma-sft-balanced__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_gemma-sft-balanced__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_gemma-sft-balanced__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_gemma-sft-balanced__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_gemma-sft-balanced__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_gemma-sft-balanced__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_llama32-turtle__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_llama32-turtle__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_llama32-turtle__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_llama32-turtle__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_llama32-turtle__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_llama32-turtle__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_nemotron30-balanced__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_nemotron30-balanced__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_nemotron30-balanced__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_nemotron30-balanced__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_nemotron30-balanced__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_nemotron30-balanced__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_qwen35-rusher__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_qwen35-rusher__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_qwen35-rusher__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_qwen35-rusher__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_qwen35-rusher__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_qwen35-rusher__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-hard__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-hard__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-hard__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-hard__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-hard__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-hard__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-normal__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-normal__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-normal__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-normal__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-normal__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-qwen-e2/replays/pmar-qwen-adaptive_vs_scripted-normal__sh__s3.replay.json
+replay verify: 36/36 passed
+2026-12-21T03:46:56.500388+00:00 standings: /home/caseydigennaro/neon-brass-thor/system/results/pmar-bracket-qwen-e2-standings.json (replay verify 36/36)
+2026-12-21T03:46:56.500490+00:00   pmar-qwen-adaptive vs scripted:hard: 0-0-6
+2026-12-21T03:46:56.500508+00:00   pmar-qwen-adaptive vs scripted:normal: 0-0-6
+2026-12-21T03:46:56.500552+00:00   pmar-qwen-adaptive vs gemma-sft-balanced: 0-0-6
+2026-12-21T03:46:56.500566+00:00   pmar-qwen-adaptive vs qwen35-rusher: 3-3-0
+2026-12-21T03:46:56.500579+00:00   pmar-qwen-adaptive vs llama32-turtle: 1-5-0
+2026-12-21T03:46:56.500590+00:00   pmar-qwen-adaptive vs nemotron30-balanced: 0-6-0
+dashboard data: /home/caseydigennaro/neon-brass-thor/system/dashboard/data.json
+wrote /home/caseydigennaro/neon-brass-thor/system/dashboard/pmar.json with 2 series
+
+plane path: the export timer (10m) picks up pmar-bracket-qwen-e2-standings.json automatically; to sync now:
+  node /home/caseydigennaro/neon-brass-thor/system/plane/export-and-post.mjs --system-dir /home/caseydigennaro/neon-brass-thor/system --out /home/caseydigennaro/neon-brass-thor/system/results/plane-outbox
+then verify:
+  https://thor-plane.casey-digennaro.workers.dev/neon-brass/
+  bot page for neon:pmar-qwen-adaptive (traits render per version pmar-ledger-13)

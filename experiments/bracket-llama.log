@@ -1,0 +1,308 @@
+2026-12-21T06:59:16.404101+00:00 wrote /home/caseydigennaro/neon-brass-thor/system/profiles/pmar-llama-adaptive.md
+2026-12-21T06:59:16.499309+00:00 season registry: registered (one line inserted, node --check ok)
+trait-sync ok neon:pmar-qwen-adaptive pmar-ledger-13 updated 2026-12-20T18:52:28.002912+00:00 — rides match ingest from batch pmar-bracket-qwen-e2 (season neon-v2)
+{
+  "bot_id": "neon:pmar-qwen-adaptive",
+  "version": "pmar-ledger-13",
+  "trait_hypotheses": {
+    "build_rejections": 0.8,
+    "slow_thinking": 0.875,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.6
+  },
+  "mixture_weights": {
+    "rusher": 0.3447986893198676,
+    "turtle": 0.16584320388080195,
+    "balanced": 0.1583004376515378,
+    "harasser": 0.15452905453690588,
+    "sieger": 0.17652861461088676
+  },
+  "updated_at": "2026-12-20T18:52:28.002912+00:00",
+  "batch_id": "pmar-bracket-qwen-e2"
+}
+trait-sync ok neon:pmar-llama-adaptive pmar-ledger-13 updated 2026-12-21T06:48:31.620444+00:00 — rides match ingest from batch pmar-ab-llama-20261220 (season neon-v2)
+{
+  "bot_id": "neon:pmar-llama-adaptive",
+  "version": "pmar-ledger-13",
+  "trait_hypotheses": {
+    "build_rejections": 0.36363636363636365,
+    "slow_thinking": 0.14285714285714285,
+    "wait_heavy": 0.5,
+    "economy_neglect": 0.875
+  },
+  "mixture_weights": {
+    "rusher": 0.1874789557758,
+    "turtle": 0.2859968905815197,
+    "balanced": 0.20408393853674553,
+    "harasser": 0.13496125933013464,
+    "sieger": 0.1874789557758
+  },
+  "updated_at": "2026-12-21T06:48:31.620444+00:00",
+  "batch_id": "pmar-ab-llama-20261220"
+}
+trait-sync: 2 payload(s), 0 invalid
+
+2026-12-21T06:59:16.624087+00:00 state snapshot: /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/pmar_state.json (source /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-ab-llama-20261220/pmar_state.json)
+2026-12-21T06:59:17.267321+00:00 note: game profile loader did not load 'pmar-llama-adaptive' (expected past the 600-char profile cap); adaptive seat built directly with E2 serving, strategy 890 chars
+2026-12-21T06:59:17.268880+00:00 batch /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/batch.json: 6 pairings, 36 matches
+2026-12-21T06:59:17.288932+00:00 box busy (2 procs); waiting 120s
+2026-12-21T06:59:17.288971+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T06:59:17.288979+00:00   3687602 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:01:17.308294+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:01:17.308350+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:01:17.308359+00:00   3699226 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:03:17.324546+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:03:17.324612+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:03:17.324620+00:00   3699226 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:05:17.344092+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:05:17.344159+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:05:17.344173+00:00   3699226 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:07:17.363018+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:07:17.363084+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:07:17.363091+00:00   3712503 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:09:17.379910+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:09:17.379980+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:09:17.379990+00:00   3712503 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:11:17.395572+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:11:17.395614+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:11:17.395620+00:00   3718394 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:13:17.415107+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:13:17.415185+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:13:17.415194+00:00   3725471 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:15:17.435604+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:15:17.435677+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:15:17.435691+00:00   3725471 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:17:17.454633+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:17:17.454694+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:17:17.454701+00:00   3732162 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:19:17.471321+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:19:17.471392+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:19:17.471404+00:00   3732162 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:21:17.490017+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:21:17.490094+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:21:17.490109+00:00   3732162 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:23:17.509855+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:23:17.509929+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:23:17.509944+00:00   3745842 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:25:17.528764+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:25:17.528830+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:25:17.528837+00:00   3745842 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:27:17.545415+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:27:17.545491+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:27:17.545504+00:00   3745842 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:29:17.562302+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:29:17.562365+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:29:17.562372+00:00   3763400 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:31:17.582490+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:31:17.582556+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:31:17.582569+00:00   3763400 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:33:17.601395+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:33:17.601493+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:33:17.601501+00:00   3763400 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:35:17.621173+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:35:17.621241+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:35:17.621250+00:00   3763400 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:37:17.636821+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:37:17.636893+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:37:17.636903+00:00   3779029 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:39:17.656252+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:39:17.656297+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:39:17.656304+00:00   3779029 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:41:17.675338+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:41:17.675394+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:41:17.675403+00:00   3787932 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:43:17.692721+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:43:17.692783+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:43:17.692790+00:00   3787932 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:45:17.712035+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:45:17.712091+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:45:17.712099+00:00   3798281 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:47:17.728819+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:47:17.728880+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:47:17.728890+00:00   3798281 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:49:17.746973+00:00 box busy (4 procs); waiting 120s
+2026-12-21T07:49:17.747044+00:00   3675293 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:49:17.747058+00:00   3807930 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:49:17.747068+00:00   3808081 python3 harness/profiles.py league wide-gemma-v2d scripted:easy --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 1 --max-ticks 400 --r
+2026-12-21T07:49:17.747077+00:00   3808120 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game --import
+2026-12-21T07:51:17.766186+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:51:17.766272+00:00   3809728 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:51:17.766288+00:00   3809848 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:53:17.784956+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:53:17.785038+00:00   3809728 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:53:17.785053+00:00   3809848 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:55:17.805871+00:00 box busy (2 procs); waiting 120s
+2026-12-21T07:55:17.805953+00:00   3809728 /usr/bin/python3 harness/profiles.py league wide-llama32 scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seed
+2026-12-21T07:55:17.805967+00:00   3809848 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:57:17.829450+00:00 box busy (5 procs); waiting 120s
+2026-12-21T07:57:17.829541+00:00   3821736 bash -c kill 3264071 3809728 3809848 2>/dev/null; sleep 4; cd ~/neon-brass-thor/system/results && rm -rf batches/wide1-wide-llama32 && mv batches/conten
+2026-12-21T07:57:17.829556+00:00   3821833 python3 -c  import sys, json sys.path.insert(0, '/home/caseydigennaro/neon-brass-thor/system') import league from pathlib import Path R = Path.home() / 
+2026-12-21T07:57:17.829566+00:00   3822208 python3 harness/profiles.py league wide-qwen3-8b scripted:easy --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 1 --max-ticks 400 --ru
+2026-12-21T07:57:17.829598+00:00   3822335 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:57:17.829606+00:00   3822550 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T07:59:17.847418+00:00 box busy (3 procs); waiting 120s
+2026-12-21T07:59:17.847492+00:00   3824053 bash -c cd ~/neon-brass-thor/system && python3 -m py_compile wide1_runner.py && python3 -c " import sys; sys.path.insert(0, '.') import league from path
+2026-12-21T07:59:17.847499+00:00   3824204 python3 harness/profiles.py league wide-deepseek-r1-8b scripted:easy --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 1 --max-ticks 40
+2026-12-21T07:59:17.847504+00:00   3824618 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T08:01:17.866271+00:00 box busy (1 procs); waiting 120s
+2026-12-21T08:01:17.866336+00:00   3824053 bash -c cd ~/neon-brass-thor/system && python3 -m py_compile wide1_runner.py && python3 -c " import sys; sys.path.insert(0, '.') import league from path
+2026-12-21T08:03:17.886069+00:00 box busy (1 procs); waiting 120s
+2026-12-21T08:03:17.886151+00:00   3824053 bash -c cd ~/neon-brass-thor/system && python3 -m py_compile wide1_runner.py && python3 -c " import sys; sys.path.insert(0, '.') import league from path
+2026-12-21T08:05:17.905833+00:00 box busy (3 procs); waiting 120s
+2026-12-21T08:05:17.905903+00:00   3824053 bash -c cd ~/neon-brass-thor/system && python3 -m py_compile wide1_runner.py && python3 -c " import sys; sys.path.insert(0, '.') import league from path
+2026-12-21T08:05:17.905917+00:00   3829947 /usr/bin/python3 harness/profiles.py league wide-gemma scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 
+2026-12-21T08:05:17.905927+00:00   3830120 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T08:07:17.924427+00:00 box busy (3 procs); waiting 120s
+2026-12-21T08:07:17.924500+00:00   3824053 bash -c cd ~/neon-brass-thor/system && python3 -m py_compile wide1_runner.py && python3 -c " import sys; sys.path.insert(0, '.') import league from path
+2026-12-21T08:07:17.924508+00:00   3829947 /usr/bin/python3 harness/profiles.py league wide-gemma scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 
+2026-12-21T08:07:17.924512+00:00   3830120 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T08:09:17.945028+00:00 box busy (4 procs); waiting 120s
+2026-12-21T08:09:17.945088+00:00   3829947 /usr/bin/python3 harness/profiles.py league wide-gemma scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 
+2026-12-21T08:09:17.945096+00:00   3830120 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T08:09:17.945099+00:00   3835607 /usr/bin/python3 harness/profiles.py league wide-gemma scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 
+2026-12-21T08:09:17.945103+00:00   3835899 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T08:11:17.964828+00:00 box busy (2 procs); waiting 120s
+2026-12-21T08:11:17.964897+00:00   3835607 /usr/bin/python3 harness/profiles.py league wide-gemma scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 
+2026-12-21T08:11:17.964931+00:00   3835899 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T08:13:17.985725+00:00 box busy (2 procs); waiting 120s
+2026-12-21T08:13:17.985797+00:00   3835607 /usr/bin/python3 harness/profiles.py league wide-gemma scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 
+2026-12-21T08:13:17.985811+00:00   3835899 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+2026-12-21T08:15:18.005425+00:00 box busy (2 procs); waiting 120s
+2026-12-21T08:15:18.005498+00:00   3835607 /usr/bin/python3 harness/profiles.py league wide-gemma scripted:hard scripted:normal --dir /home/caseydigennaro/neon-brass-thor/system/profiles --seeds 
+2026-12-21T08:15:18.005513+00:00   3835899 /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- -
+warming deepseek-r1:8b ...
+  warm in 513.2s
+warming gemma3:4b ...
+  warm in 8.0s
+warming llama3.1:8b ...
+  warm in 4.5s
+warming llama3.2:3b ...
+  warm in 9.0s
+warming nemotron-3-nano:30b ...
+  warm in 25.6s
+warming nemotron-3.5-lightning ...
+  warm in 35.7s
+warming neon-brass-gemma ...
+  warm in 7.9s
+warming neon-brass-gemma-v2d ...
+  warm in 15.8s
+warming neon-brass-gemma-v2f ...
+  warm in 11.9s
+warming phi4-mini ...
+  warm in 3.2s
+warming qwen3-coder ...
+  warm in 8.1s
+warming qwen3.5:9b ...
+  warm in 13.2s
+warming qwen3:4b ...
+  warm in 6.0s
+warming qwen3:8b ...
+  warm in 6.6s
+warming smollm3 ...
+batch pmar-bracket-llama-e2: 36 matches, parallel 1, out /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2
+[ok     ] pmar-llama-adaptive_vs_scripted-hard__hs__s1     winner=1 ticks=8319 wall=356.7s
+[ok     ] pmar-llama-adaptive_vs_scripted-hard__hs__s2     winner=1 ticks=8315 wall=371.6s
+[ok     ] pmar-llama-adaptive_vs_scripted-hard__hs__s3     winner=1 ticks=8315 wall=392.4s
+[ok     ] pmar-llama-adaptive_vs_scripted-hard__sh__s1     winner=1 ticks=6133 wall=213.4s
+[ok     ] pmar-llama-adaptive_vs_scripted-hard__sh__s2     winner=1 ticks=5982 wall=170.4s
+[ok     ] pmar-llama-adaptive_vs_scripted-hard__sh__s3     winner=1 ticks=6295 wall=218.9s
+[ok     ] pmar-llama-adaptive_vs_scripted-normal__hs__s1   winner=1 ticks=9151 wall=368.4s
+[ok     ] pmar-llama-adaptive_vs_scripted-normal__hs__s2   winner=1 ticks=9125 wall=432.6s
+[ok     ] pmar-llama-adaptive_vs_scripted-normal__hs__s3   winner=1 ticks=9129 wall=420.0s
+[ok     ] pmar-llama-adaptive_vs_scripted-normal__sh__s1   winner=1 ticks=6832 wall=239.4s
+[ok     ] pmar-llama-adaptive_vs_scripted-normal__sh__s2   winner=1 ticks=7222 wall=231.0s
+[ok     ] pmar-llama-adaptive_vs_scripted-normal__sh__s3   winner=1 ticks=6916 wall=185.6s
+[ok     ] pmar-llama-adaptive_vs_gemma-sft-balanced__hs__s1 winner=1 ticks=11688 wall=1007.9s
+[ok     ] pmar-llama-adaptive_vs_gemma-sft-balanced__hs__s2 winner=1 ticks=8495 wall=640.2s
+[ok     ] pmar-llama-adaptive_vs_gemma-sft-balanced__hs__s3 winner=1 ticks=11058 wall=785.7s
+[ok     ] pmar-llama-adaptive_vs_gemma-sft-balanced__sh__s1 winner=1 ticks=10395 wall=781.9s
+[ok     ] pmar-llama-adaptive_vs_gemma-sft-balanced__sh__s2 winner=1 ticks=9907 wall=579.4s
+[ok     ] pmar-llama-adaptive_vs_gemma-sft-balanced__sh__s3 winner=1 ticks=8495 wall=545.9s
+[ok     ] pmar-llama-adaptive_vs_qwen35-rusher__hs__s1     winner=2 ticks=12000 wall=1060.4s
+[ok     ] pmar-llama-adaptive_vs_qwen35-rusher__hs__s2     winner=2 ticks=12000 wall=1008.3s
+[ok     ] pmar-llama-adaptive_vs_qwen35-rusher__hs__s3     winner=2 ticks=12000 wall=1053.3s
+[ok     ] pmar-llama-adaptive_vs_qwen35-rusher__sh__s1     winner=2 ticks=12000 wall=709.7s
+[ok     ] pmar-llama-adaptive_vs_qwen35-rusher__sh__s2     winner=1 ticks=12000 wall=871.9s
+[ok     ] pmar-llama-adaptive_vs_qwen35-rusher__sh__s3     winner=1 ticks=12000 wall=852.8s
+[ok     ] pmar-llama-adaptive_vs_llama32-turtle__hs__s1    winner=2 ticks=12000 wall=591.9s
+[ok     ] pmar-llama-adaptive_vs_llama32-turtle__hs__s2    winner=2 ticks=12000 wall=711.4s
+[ok     ] pmar-llama-adaptive_vs_llama32-turtle__hs__s3    winner=2 ticks=12000 wall=606.7s
+[ok     ] pmar-llama-adaptive_vs_llama32-turtle__sh__s1    winner=2 ticks=12000 wall=799.0s
+[ok     ] pmar-llama-adaptive_vs_llama32-turtle__sh__s2    winner=2 ticks=12000 wall=684.7s
+[ok     ] pmar-llama-adaptive_vs_llama32-turtle__sh__s3    winner=2 ticks=12000 wall=615.6s
+[ok     ] pmar-llama-adaptive_vs_nemotron30-balanced__hs__s1 winner=2 ticks=12000 wall=1095.0s
+[ok     ] pmar-llama-adaptive_vs_nemotron30-balanced__hs__s2 winner=2 ticks=12000 wall=967.3s
+[ok     ] pmar-llama-adaptive_vs_nemotron30-balanced__hs__s3 winner=2 ticks=12000 wall=1059.5s
+[ok     ] pmar-llama-adaptive_vs_nemotron30-balanced__sh__s1 winner=2 ticks=12000 wall=892.2s
+[ok     ] pmar-llama-adaptive_vs_nemotron30-balanced__sh__s2 winner=2 ticks=12000 wall=763.6s
+[ok     ] pmar-llama-adaptive_vs_nemotron30-balanced__sh__s3 winner=2 ticks=12000 wall=888.3s
+matches 36/36 ok, 0 failed, draws 16, avg 10215.9 ticks (8.51 game-min), avg wall 642661.0 ms
+controller                                  n   win%    W    L    D  think_ms  cost_t
+profile:gemma-sft-balanced                  6  100.0    6    0    0    1198.8   24.46
+profile:llama32-turtle                      6    0.0    0    0    6    1057.2   21.62
+profile:nemotron30-balanced                 6    0.0    0    0    6    2448.1   49.46
+profile:pmar-llama-adaptive                36    0.0    0   20   16    1393.8   28.36
+profile:qwen35-rusher                       6   33.3    2    0    4    6664.9  133.78
+scripted:hard                               6  100.0    6    0    0       0.0    0.00
+scripted:normal                             6  100.0    6    0    0       0.0    0.00
+faction hackers    n=36 win%=30.6
+faction suits      n=36 win%=25.0
+ruleset v2
+end reasons hq 18, tick_cap 18
+map district_two     n=36 avg 8.51 game-min
+done in 23173.0s -> /home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/manifest.json
+{"batch_id": "pmar-bracket-llama-e2", "out_dir": "/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2", "ok": 36, "failed": 0, "verify": {"checked": 0, "passed": 0}}
+  warm in 7.2s
+2026-12-21T14:54:52.405363+00:00 run_batch exited 0
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_gemma-sft-balanced__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_gemma-sft-balanced__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_gemma-sft-balanced__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_gemma-sft-balanced__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_gemma-sft-balanced__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_gemma-sft-balanced__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_llama32-turtle__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_llama32-turtle__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_llama32-turtle__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_llama32-turtle__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_llama32-turtle__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_llama32-turtle__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_nemotron30-balanced__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_nemotron30-balanced__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_nemotron30-balanced__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_nemotron30-balanced__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_nemotron30-balanced__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_nemotron30-balanced__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_qwen35-rusher__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_qwen35-rusher__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_qwen35-rusher__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_qwen35-rusher__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_qwen35-rusher__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_qwen35-rusher__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-hard__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-hard__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-hard__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-hard__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-hard__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-hard__sh__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-normal__hs__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-normal__hs__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-normal__hs__s3.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-normal__sh__s1.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-normal__sh__s2.replay.json
++ /home/caseydigennaro/neon-brass-thor/tools/godot --headless --path /home/caseydigennaro/neon-brass-thor/neon-brass/game -s res://runner/cli_main.gd -- --verify-replay=/home/caseydigennaro/neon-brass-thor/system/results/batches/pmar-bracket-llama-e2/replays/pmar-llama-adaptive_vs_scripted-normal__sh__s3.replay.json
+replay verify: 36/36 passed
+2026-12-21T14:56:45.083474+00:00 standings: /home/caseydigennaro/neon-brass-thor/system/results/pmar-bracket-llama-e2-standings.json (replay verify 36/36)
+2026-12-21T14:56:45.083552+00:00   pmar-llama-adaptive vs scripted:hard: 0-0-6
+2026-12-21T14:56:45.083567+00:00   pmar-llama-adaptive vs scripted:normal: 0-0-6
+2026-12-21T14:56:45.083579+00:00   pmar-llama-adaptive vs gemma-sft-balanced: 0-0-6
+2026-12-21T14:56:45.083590+00:00   pmar-llama-adaptive vs qwen35-rusher: 0-4-2
+2026-12-21T14:56:45.083601+00:00   pmar-llama-adaptive vs llama32-turtle: 0-6-0
+2026-12-21T14:56:45.083612+00:00   pmar-llama-adaptive vs nemotron30-balanced: 0-6-0
+dashboard data: /home/caseydigennaro/neon-brass-thor/system/dashboard/data.json
+wrote /home/caseydigennaro/neon-brass-thor/system/dashboard/pmar.json with 4 series
+
+plane path: the export timer (10m) picks up pmar-bracket-llama-e2-standings.json automatically; to sync now:
+  node /home/caseydigennaro/neon-brass-thor/system/plane/export-and-post.mjs --system-dir /home/caseydigennaro/neon-brass-thor/system --out /home/caseydigennaro/neon-brass-thor/system/results/plane-outbox
+then verify:
+  https://thor-plane.casey-digennaro.workers.dev/neon-brass/
+  bot page for neon:pmar-llama-adaptive (traits render per version pmar-ledger-13)
